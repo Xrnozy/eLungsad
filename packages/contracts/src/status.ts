@@ -1,0 +1,62 @@
+export const SUBMISSION_STATUSES = [
+  "LOCAL_DRAFT",
+  "IDENTITY_VERIFIED",
+  "CONSENT_PENDING",
+  "FULLY_SIGNED",
+  /** @deprecated Phase 4 skipped — no blockchain anchor */
+  "ANCHOR_PENDING",
+  /** @deprecated Phase 4 skipped — no blockchain anchor */
+  "ANCHORED",
+  "DOST_REVIEW",
+  "SCHOOL_REVIEW",
+  "ENDORSED",
+  "RETURNED",
+  "REJECTED",
+  "MATCH_CANDIDATE",
+  "OUTREACH_PENDING",
+  "AUTHOR_INTERESTED",
+  "AUTHOR_DECLINED",
+  "STAKEHOLDER_CONFIRMED",
+  "PROTOTYPE_REVIEW",
+  "PILOT_APPROVED",
+  "PILOT_RECOMMENDED",
+  "NOT_RECOMMENDED",
+  "NEEDS_REVISION",
+  "IMPLEMENTED",
+  "PUBLISHED",
+] as const;
+
+export type SubmissionStatus = (typeof SUBMISSION_STATUSES)[number];
+
+export type StatusTransition = {
+  actorRef: string;
+  role: string;
+  timestamp: string;
+  previousStatus: SubmissionStatus | null;
+  newStatus: SubmissionStatus;
+  reason?: string;
+  reference?: string;
+};
+
+export const VALID_STATUS_TRANSITIONS: Partial<
+  Record<SubmissionStatus, SubmissionStatus[]>
+> = {
+  CONSENT_PENDING: ["FULLY_SIGNED", "CONSENT_PENDING"],
+  FULLY_SIGNED: ["DOST_REVIEW"],
+  DOST_REVIEW: ["MATCH_CANDIDATE", "REJECTED"],
+  MATCH_CANDIDATE: ["OUTREACH_PENDING"],
+  OUTREACH_PENDING: ["AUTHOR_INTERESTED", "AUTHOR_DECLINED", "SCHOOL_REVIEW"],
+  AUTHOR_INTERESTED: ["SCHOOL_REVIEW", "STAKEHOLDER_CONFIRMED"],
+  SCHOOL_REVIEW: ["STAKEHOLDER_CONFIRMED", "RETURNED", "REJECTED"],
+  ENDORSED: ["MATCH_CANDIDATE"],
+  STAKEHOLDER_CONFIRMED: ["PROTOTYPE_REVIEW"],
+  PROTOTYPE_REVIEW: [
+    "PILOT_RECOMMENDED",
+    "NOT_RECOMMENDED",
+    "NEEDS_REVISION",
+  ],
+  PILOT_RECOMMENDED: ["IMPLEMENTED"],
+  NEEDS_REVISION: ["PROTOTYPE_REVIEW"],
+  IMPLEMENTED: ["PUBLISHED"],
+  PUBLISHED: ["IMPLEMENTED"],
+};
