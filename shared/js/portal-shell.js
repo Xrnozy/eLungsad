@@ -117,6 +117,8 @@ export async function initMobileAuth(root, options = {}) {
   const loginPath = options.loginPath || "../login.html";
   const returnTo = encodeURIComponent(window.location.pathname + window.location.search);
   const greeting = root.querySelector("[data-auth-greeting]");
+  const homeName = root.querySelector("[data-auth-home-name]");
+  const homeAvatar = root.querySelector("[data-auth-home-avatar]");
   const profileName = root.querySelector("[data-auth-profile-name]");
   const profileEmail = root.querySelector("[data-auth-profile-email]");
   const profileAvatar = root.querySelector("[data-auth-profile-avatar]");
@@ -125,7 +127,10 @@ export async function initMobileAuth(root, options = {}) {
   function render(sess) {
     if (sess) {
       const name = sess.user.displayName || sess.user.email.split("@")[0];
-      if (greeting) greeting.textContent = `Mabuhay, ${name}`;
+      const initial = name.trim().charAt(0).toUpperCase() || "?";
+      if (greeting) greeting.textContent = "Mabuhay,";
+      if (homeName) homeName.textContent = name;
+      if (homeAvatar) homeAvatar.textContent = initial;
       if (profileName) profileName.textContent = name;
       if (profileEmail) profileEmail.textContent = sess.user.email;
       if (profileAvatar) profileAvatar.textContent = initialsFromUser(sess.user);

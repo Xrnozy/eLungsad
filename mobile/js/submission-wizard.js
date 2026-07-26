@@ -29,12 +29,13 @@ const STEP_HINTS = [
   "Submit for institutional verification.",
 ];
 
-/** @type {{ submissionId: string | null, step: number, onChange: (() => void) | null, termsAccepted: boolean }} */
+/** @type {{ submissionId: string | null, step: number, onChange: (() => void) | null, termsAccepted: boolean, fileRequiredError: string | null }} */
 const state = {
   submissionId: null,
   step: 0,
   onChange: null,
   termsAccepted: false,
+  fileRequiredError: null,
 };
 
 function notifyViewsChanged() {
@@ -52,6 +53,7 @@ export function openSubmissionWizard(options = {}) {
   state.step = 0;
   state.onChange = options.onChange ?? null;
   state.termsAccepted = false;
+  state.fileRequiredError = null;
 
   if (!root) {
     root = document.getElementById("submission-wizard");
@@ -71,6 +73,7 @@ export function closeSubmissionWizard() {
   state.submissionId = null;
   state.step = 0;
   state.termsAccepted = false;
+  state.fileRequiredError = null;
   onChange?.();
 }
 
@@ -91,6 +94,27 @@ function sheetMetaRow(label, valueHtml) {
       <dt>${escapeHtml(label)}</dt>
       <dd>${valueHtml}</dd>
     </div>`;
+}
+
+const FILE_REQUIRED_MESSAGE =
+  "A research paper (PDF) is required before you can proceed with submission.";
+
+/**
+ * @param {Awaited<ReturnType<typeof getSubmissionDetail>>} detail
+ * @returns {boolean}
+ */
+function hasPaperUploaded(detail) {
+  return Boolean(detail?.versions?.some((v) => v.paper_file_path || v.document_hash));
+}
+
+/**
+ * @param {string} [message]
+ */
+function redirectToFilesStep(message = FILE_REQUIRED_MESSAGE) {
+  closeActiveVerifyFlow();
+  state.fileRequiredError = message;
+  state.step = STEPS.indexOf("files");
+  render();
 }
 
 function progressHtml(active) {
@@ -149,6 +173,7 @@ async function render() {
   root.querySelector("[data-wizard-close]")?.addEventListener("click", closeSubmissionWizard);
   root.querySelector("[data-wizard-back]")?.addEventListener("click", () => {
     if (state.step > 0) {
+      if (STEPS[state.step] === "files") state.fileRequiredError = null;
       state.step -= 1;
       render();
     }
@@ -205,18 +230,24 @@ async function renderDetails(panel) {
 async function renderFiles(panel) {
   const detail = state.submissionId ? await getSubmissionDetail(state.submissionId) : null;
   const latest = detail?.versions?.[0];
+  const fileError = state.fileRequiredError;
 
   panel.innerHTML = `
     <form class="submission-form" data-step-form="files">
       <div class="submission-form__card">
         <div class="form-field">
           <label for="sub-paper">Research paper (PDF)</label>
-          <label class="submission-file-drop" for="sub-paper">
+          <label class="submission-file-drop${fileError ? " submission-file-drop--error" : ""}" for="sub-paper">
             <span class="submission-file-drop__icon" aria-hidden="true">↑</span>
             <span class="submission-file-drop__title">Tap to upload PDF</span>
             <span class="submission-file-drop__hint">Required before final submit</span>
             <input id="sub-paper" name="paper" type="file" accept="application/pdf,.pdf" class="submission-file-drop__input">
           </label>
+          ${
+            fileError
+              ? `<p class="submission-file-required-error" role="alert">${escapeHtml(fileError)}</p>`
+              : ""
+          }
         </div>
         ${
           latest
@@ -504,6 +535,7 @@ async function handleNext() {
       const prototypeUrl = form.querySelector('[name="prototype_url"]')?.value;
       if (file) {
         await uploadPaperVersion(state.submissionId, file, { prototypeUrl });
+        state.fileRequiredError = null;
         showToast("Paper uploaded and hashed.");
       }
     }
@@ -522,6 +554,10 @@ async function handleNext() {
       }
       const submissionId = state.submissionId;
       const detail = await getSubmissionDetail(submissionId);
+      if (!hasPaperUploaded(detail)) {
+        redirectToFilesStep();
+        return;
+      }
       openSubmitterVerifyFlow({
         submissionId,
         submissionTitle: detail?.submission?.title,
@@ -538,6 +574,12 @@ async function handleNext() {
             );
           } catch (err) {
             closeActiveVerifyFlow();
+            const message = err?.message ?? "";
+            if (/upload|paper|pdf/i.test(message)) {
+              redirectToFilesStep(FILE_REQUIRED_MESSAGE);
+              return;
+            }
+            showToast(message || "Could not submit.");
             throw err;
           }
         },

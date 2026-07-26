@@ -23,12 +23,28 @@
         <!-- Home -->
         <div class="mobile-view mobile-view--active" data-view="home">
           <header class="app-header-home">
-            <div class="row-between">
-              <div>
-                <p class="app-header-home__greeting" data-auth-greeting>Mabuhay, Maria Santos</p>
-                <p class="app-header-home__meta">University of Makati · Verified student</p>
+            <div class="app-header-home__card">
+              <div class="app-header-home__top row-between">
+                <div class="app-header-home__brand">
+                  <img src="../logo.png" alt="" class="app-header-home__logo" width="36" height="36">
+                  <div class="app-header-home__brand-text">
+                    <span class="app-header-home__brand-name">eLunsad</span>
+                    <span class="app-header-home__brand-role">Student</span>
+                  </div>
+                </div>
+                <button type="button" class="button-icon notification-button app-header-home__notify" aria-label="Notifications" data-view-jump="notifications" data-icon="notifications"></button>
               </div>
-              <button type="button" class="button-icon notification-button" aria-label="Notifications" data-view-jump="notifications" data-icon="notifications"></button>
+              <div class="app-header-home__profile">
+                <div class="app-header-home__avatar" aria-hidden="true" data-auth-home-avatar>M</div>
+                <div class="app-header-home__identity">
+                  <p class="app-header-home__greeting" data-auth-greeting>Mabuhay,</p>
+                  <div class="app-header-home__name-row">
+                    <h1 class="app-header-home__name" data-auth-home-name>Maria Santos</h1>
+                    <span class="app-header-home__verified" aria-label="Verified student" data-icon="check"></span>
+                  </div>
+                  <p class="app-header-home__meta">University of Makati · Verified student</p>
+                </div>
+              </div>
             </div>
           </header>
 

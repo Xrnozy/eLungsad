@@ -159,6 +159,44 @@ function draftActionHint(status, progress, pendingCoAuthors = 0) {
 
 /**
  * @param {Object | null | undefined} metadata
+ * @returns {string | null}
+ */
+function getSchoolReturnFeedback(metadata) {
+  if (!metadata || typeof metadata !== "object") return null;
+  const comment =
+    (typeof metadata.last_school_comment === "string" && metadata.last_school_comment.trim()) ||
+    (typeof metadata.return_reason === "string" && metadata.return_reason.trim()) ||
+    null;
+  return comment;
+}
+
+/**
+ * @param {Object | null | undefined} metadata
+ * @returns {string}
+ */
+function renderReturnFeedbackHtml(metadata) {
+  const comment = getSchoolReturnFeedback(metadata);
+  if (!comment) {
+    return `
+      <div class="research-return-feedback" role="note">
+        <p class="research-return-feedback__label">Returned for correction</p>
+        <p class="research-return-feedback__text">Your school requested changes. Revise your submission and resubmit for verification.</p>
+      </div>`;
+  }
+  return `
+    <div class="research-return-feedback" role="note">
+      <p class="research-return-feedback__label">Returned for correction</p>
+      <p class="research-return-feedback__reason">
+        <span class="research-return-feedback__key">Reason:</span> ${escapeHtml(comment)}
+      </p>
+      <p class="research-return-feedback__revise">
+        <span class="research-return-feedback__key">What to revise:</span> ${escapeHtml(comment)}
+      </p>
+    </div>`;
+}
+
+/**
+ * @param {Object | null | undefined} metadata
  * @returns {string}
  */
 function schoolReviewDeadlineHint(metadata) {
@@ -419,6 +457,8 @@ async function renderHomeActivity(frame, items) {
       const actionAttrs = draftCard
         ? `data-action="continue-draft" data-submission-id="${r.id}" role="button" tabindex="0"`
         : "";
+      const returnFeedback =
+        r.status === "returned_for_correction" ? renderReturnFeedbackHtml(r.metadata) : "";
 
       return `
       <article
@@ -431,6 +471,7 @@ async function renderHomeActivity(frame, items) {
           <div class="home-recent-card__details">
             <p class="home-recent-card__meta">${formatRelative(r.updated_at)} · ${escapeHtml(statusLabel(r.status))}</p>
             ${hint ? `<p class="draft-action-hint">${escapeHtml(hint)}</p>` : ""}
+            ${returnFeedback}
           </div>
         </div>
         <span class="research-status-badge status-badge ${statusBadgeClass(r.status)}">${escapeHtml(statusLabel(r.status))}</span>
@@ -463,6 +504,8 @@ async function renderResearchLists(frame, drafts, submitted) {
           const progress = submissionProgress(detail?.submission ?? r, detail?.versions ?? [], detail?.coAuthors ?? []);
           const pending = detail?.coAuthors?.filter((c) => c.status === "pending").length ?? 0;
           const hint = coAuthor ? "View only — contact the submitter to make changes." : draftActionHint(r.status, progress, pending);
+          const returnFeedback =
+            r.status === "returned_for_correction" ? renderReturnFeedbackHtml(r.metadata) : "";
 
           if (coAuthor) {
             return `
@@ -494,6 +537,7 @@ async function renderResearchLists(frame, drafts, submitted) {
             </div>
             <div class="research-draft-card__panel">
               <p class="draft-action-hint">${escapeHtml(hint)}</p>
+              ${returnFeedback}
               <div class="research-draft-card__status-row">
                 <span class="research-draft-card__progress-label">${progress}% complete</span>
               </div>
