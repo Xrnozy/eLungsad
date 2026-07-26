@@ -298,6 +298,46 @@ export async function getStudentOrganization() {
   };
 }
 
+/**
+ * Resolve display name for a submission's institution.
+ * @param {string | null | undefined} organizationId
+ * @returns {Promise<string>}
+ */
+export async function getOrganizationName(organizationId) {
+  if (!(await canUseLiveSubmissions())) {
+    return "University of Makati";
+  }
+  if (organizationId) {
+    const client = await mobileClient();
+    const { data, error } = await client
+      .from("organizations")
+      .select("name")
+      .eq("id", organizationId)
+      .maybeSingle();
+    if (!error && data?.name) return data.name;
+  }
+  const { organizationName } = await getStudentOrganization();
+  return organizationName ?? "Not specified";
+}
+
+/**
+ * Create a short-lived signed URL for a stored research paper PDF.
+ * @param {string | null | undefined} paperFilePath
+ * @returns {Promise<string | null>}
+ */
+export async function getPaperDownloadUrl(paperFilePath) {
+  if (!paperFilePath || !(await canUseLiveSubmissions())) return null;
+  const client = await mobileClient();
+  const { data, error } = await client.storage
+    .from("research-papers")
+    .createSignedUrl(paperFilePath, 3600);
+  if (error) {
+    console.warn("[submission-service] getPaperDownloadUrl:", error.message);
+    return null;
+  }
+  return data?.signedUrl ?? null;
+}
+
 /** @typedef {"owner" | "co_author"} ResearchOwnership */
 
 /**

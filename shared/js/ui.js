@@ -77,18 +77,28 @@ function getOverlayHost() {
 /**
  * Open a bottom sheet.
  * @param {{ title: string, content: string }} options
+ * @returns {HTMLElement}
  */
 export function openSheet(options) {
+  const host = getOverlayHost();
+  const stackDepth = host.querySelectorAll(":scope > .bottom-sheet").length;
+  const overlayZIndex = 200 + stackDepth * 2;
+
   const overlay = document.createElement("div");
   overlay.className = "bottom-sheet-overlay bottom-sheet-overlay--open";
+  overlay.style.zIndex = String(overlayZIndex);
 
   const sheet = document.createElement("div");
   sheet.className = "bottom-sheet bottom-sheet--open";
+  sheet.style.zIndex = String(overlayZIndex + 1);
   sheet.setAttribute("role", "dialog");
   sheet.setAttribute("aria-modal", "true");
   sheet.innerHTML = `
     <div class="bottom-sheet__handle" aria-hidden="true"></div>
-    <h2 class="bottom-sheet__title section-title">${escapeHtml(options.title)}</h2>
+    <div class="bottom-sheet__header">
+      <h2 class="bottom-sheet__title section-title">${escapeHtml(options.title)}</h2>
+      <button type="button" class="bottom-sheet__close" aria-label="Close ${escapeHtml(options.title)}">&times;</button>
+    </div>
     <div class="bottom-sheet__body">${options.content}</div>
   `;
 
@@ -103,10 +113,11 @@ export function openSheet(options) {
 
   overlay.addEventListener("click", close);
   sheet.addEventListener("click", (e) => e.stopPropagation());
+  sheet.querySelector(".bottom-sheet__close")?.addEventListener("click", close);
 
-  const host = getOverlayHost();
   host.appendChild(overlay);
   host.appendChild(sheet);
+  return sheet;
 }
 
 /**

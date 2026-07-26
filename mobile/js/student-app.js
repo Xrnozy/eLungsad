@@ -23,7 +23,7 @@ import {
 import { toDateOnlyIso, getNow } from "../../shared/js/sim-clock.js";
 import { showToast, switchMobileView } from "../../shared/js/ui.js";
 import { openCoAuthorVerifyFlow, closeActiveVerifyFlow } from "./co-author-verify.js";
-import { openSecureRecord, openSubmissionWizard, openVersionHistory } from "./submission-wizard.js";
+import { openSecureRecord, openSubmissionDetail, openSubmissionWizard, openVersionHistory } from "./submission-wizard.js";
 import {
   acceptMatch,
   canUseLiveOpportunities,
@@ -305,6 +305,10 @@ export async function initStudentApp(root, guard) {
           emitSubmissionChanged();
         })
         .catch((err) => showToast(err.message || "Could not start independent review."));
+    } else if (action === "view-submission") {
+      const id = el.dataset.submissionId;
+      if (!id) return;
+      void openSubmissionDetail(id);
     }
   });
 
@@ -456,13 +460,13 @@ async function renderHomeActivity(frame, items) {
       const draftCard = isDraftStatus(r.status);
       const actionAttrs = draftCard
         ? `data-action="continue-draft" data-submission-id="${r.id}" role="button" tabindex="0"`
-        : "";
+        : `data-action="view-submission" data-submission-id="${r.id}" role="button" tabindex="0"`;
       const returnFeedback =
         r.status === "returned_for_correction" ? renderReturnFeedbackHtml(r.metadata) : "";
 
       return `
       <article
-        class="home-recent-card${draftCard ? "" : " home-recent-card--readonly"}"
+        class="home-recent-card${draftCard ? "" : " home-recent-card--readonly"}${returnFeedback ? " home-recent-card--has-feedback" : ""}"
         ${actionAttrs}
       >
         <span class="home-recent-card__icon" data-icon="research" aria-hidden="true"></span>
@@ -471,10 +475,10 @@ async function renderHomeActivity(frame, items) {
           <div class="home-recent-card__details">
             <p class="home-recent-card__meta">${formatRelative(r.updated_at)} · ${escapeHtml(statusLabel(r.status))}</p>
             ${hint ? `<p class="draft-action-hint">${escapeHtml(hint)}</p>` : ""}
-            ${returnFeedback}
           </div>
         </div>
         <span class="research-status-badge status-badge ${statusBadgeClass(r.status)}">${escapeHtml(statusLabel(r.status))}</span>
+        ${returnFeedback}
       </article>`;
     })
   );
@@ -572,7 +576,13 @@ async function renderResearchLists(frame, drafts, submitted) {
             r.status === "school_review" ? schoolReviewDeadlineHint(r.metadata) : "";
           const deadlineClass = deadline.includes("overdue") ? " research-submitted-card__alert--warning" : "";
           return `
-        <article class="research-submitted-card${isCoAuthorRecord(r) ? " research-submitted-card--readonly" : ""}">
+        <article
+          class="research-submitted-card${isCoAuthorRecord(r) ? " research-submitted-card--readonly" : ""}"
+          data-action="view-submission"
+          data-submission-id="${r.id}"
+          role="button"
+          tabindex="0"
+        >
           <div class="research-submitted-card__header">
             <div class="research-submitted-card__heading">
               <p class="research-submitted-card__eyebrow">${escapeHtml(r.field_of_study || "Research study")}</p>

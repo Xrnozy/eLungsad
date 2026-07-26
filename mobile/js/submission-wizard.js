@@ -9,13 +9,18 @@ import {
   createDraft,
   formatDocumentHash,
   formatRecordDate,
+  getOrganizationName,
+  getPaperDownloadUrl,
   getSubmissionDetail,
   removeCoAuthor,
+  statusBadgeClass,
+  statusLabel,
   submitForVerification,
   truncateId,
   updateSubmission,
   uploadPaperVersion,
   versionLabel,
+  visibilityLabel,
 } from "../../shared/js/submission-service.js";
 
 const STEPS = ["details", "files", "authors", "visibility", "review", "submit"];
@@ -597,6 +602,142 @@ async function handleNext() {
   } catch (err) {
     showToast(err.message || "Something went wrong.");
   }
+}
+
+/**
+ * @param {Array<{ display_name?: string, email?: string, status?: string }>} coAuthors
+ * @returns {string}
+ */
+function coAuthorListHtml(coAuthors) {
+  if (!coAuthors?.length) {
+    return `<p class="research-detail__empty text-body-soft">No co-authors listed</p>`;
+  }
+  return `<ul class="research-detail__coauthor-list">
+    ${coAuthors
+      .map((c) => {
+        const name = c.display_name?.trim() || c.email || "Co-author";
+        const status = c.status ?? "pending";
+        const statusClass =
+          status === "confirmed"
+            ? " research-detail__coauthor-status--confirmed"
+            : status === "declined"
+              ? " research-detail__coauthor-status--declined"
+              : "";
+        return `<li class="research-detail__coauthor">
+          <span class="research-detail__coauthor-name">${escapeHtml(name)}</span>
+          <span class="research-detail__coauthor-status${statusClass}">${escapeHtml(status.replace(/_/g, " "))}</span>
+        </li>`;
+      })
+      .join("")}
+  </ul>`;
+}
+
+/**
+ * @param {string | null | undefined} paperPath
+ * @param {number | null | undefined} versionNumber
+ * @param {string | null} downloadUrl
+ * @returns {string}
+ */
+function paperFileHtml(paperPath, versionNumber, downloadUrl) {
+  if (!paperPath) {
+    return `<p class="research-detail__empty text-body-soft">No research paper uploaded</p>`;
+  }
+  const fileName = paperPath.split("/").pop() || paperPath;
+  const versionLabelText = versionNumber ? `Version ${versionNumber}` : "Uploaded";
+  const openLink = downloadUrl
+    ? `<a class="research-detail__file-link" href="${escapeHtml(downloadUrl)}" target="_blank" rel="noopener noreferrer">Open PDF</a>`
+    : `<span class="text-body-soft">PDF on file (preview unavailable)</span>`;
+  return `
+    <div class="research-detail__file">
+      <div class="research-detail__file-icon" data-icon="research" aria-hidden="true"></div>
+      <div class="research-detail__file-main">
+        <p class="research-detail__file-name">${escapeHtml(fileName)}</p>
+        <p class="research-detail__file-meta text-body-soft">${escapeHtml(versionLabelText)}</p>
+      </div>
+      ${openLink}
+    </div>`;
+}
+
+/**
+ * Show read-only submission details in a bottom sheet.
+ * @param {string} submissionId
+ */
+export async function openSubmissionDetail(submissionId) {
+  const detail = await getSubmissionDetail(submissionId);
+  if (!detail) {
+    showToast("Could not load submission details.");
+    return;
+  }
+
+  const { submission, versions, coAuthors } = detail;
+  const latestWithPaper =
+    versions.find((v) => v.paper_file_path || v.document_hash) ?? versions[0] ?? null;
+  const paperPath = latestWithPaper?.paper_file_path ?? null;
+  const downloadUrl = paperPath ? await getPaperDownloadUrl(paperPath) : null;
+  const institution = await getOrganizationName(submission.organization_id);
+  const abstract = submission.abstract?.trim() || null;
+  const field = submission.field_of_study?.trim() || "Not specified";
+
+  const { openSheet } = await import("../../shared/js/ui.js");
+  const detailSheet = openSheet({
+    title: "Research details",
+    content: `
+      <div class="research-detail">
+        <div class="research-detail__header">
+          <p class="research-detail__eyebrow">${escapeHtml(field)}</p>
+          <h3 class="research-detail__title">${escapeHtml(submission.title)}</h3>
+          <span class="research-status-badge status-badge ${escapeHtml(statusBadgeClass(submission.status))}">${escapeHtml(statusLabel(submission.status))}</span>
+        </div>
+
+        <dl class="coauthor-verify__meta-grid research-detail__meta">
+          ${sheetMetaRow("Institution", escapeHtml(institution))}
+          ${sheetMetaRow("Field of study", escapeHtml(field))}
+          ${sheetMetaRow("Visibility", `<span class="coauthor-verify__badge">${escapeHtml(visibilityLabel(submission.visibility))}</span>`)}
+          ${sheetMetaRow("Submitted", escapeHtml(formatRecordDate(submission.submitted_at ?? submission.updated_at)))}
+        </dl>
+
+        <section class="research-detail__section">
+          <h4 class="research-detail__section-title">Co-author(s)</h4>
+          ${coAuthorListHtml(coAuthors)}
+        </section>
+
+        <section class="research-detail__section">
+          <h4 class="research-detail__section-title">Submitted file</h4>
+          ${paperFileHtml(paperPath, latestWithPaper?.version_number, downloadUrl)}
+        </section>
+
+        <section class="research-detail__section">
+          <h4 class="research-detail__section-title">Abstract</h4>
+          ${
+            abstract
+              ? `<div class="coauthor-verify__abstract research-detail__abstract">
+                  <p>${escapeHtml(abstract)}</p>
+                </div>`
+              : `<p class="research-detail__empty text-body-soft">No abstract provided</p>`
+          }
+        </section>
+
+        <div class="research-detail__actions">
+          <button type="button" class="submission-wizard__btn submission-wizard__btn--ghost" data-action="secure-record" data-submission-id="${escapeHtml(submissionId)}">Secure record</button>
+          <button type="button" class="submission-wizard__btn submission-wizard__btn--ghost" data-action="version-history" data-submission-id="${escapeHtml(submissionId)}">Version history</button>
+        </div>
+      </div>`,
+  });
+
+  detailSheet.addEventListener("click", (event) => {
+    const actionButton = event.target.closest("[data-action]");
+    if (!actionButton) return;
+    const action = actionButton.dataset.action;
+    if (action === "secure-record") {
+      void openSecureRecord(submissionId);
+    } else if (action === "version-history") {
+      void openVersionHistory(submissionId);
+    }
+  });
+
+  const { applyIcons } = await import("../../shared/js/icons.js");
+  const frame = document.querySelector(".mobile-frame");
+  if (frame) applyIcons(frame);
 }
 
 /**
