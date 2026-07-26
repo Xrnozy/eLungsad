@@ -1,0 +1,112 @@
+:root {
+  /* Brand & Accent */
+  --color-brand-blue: #2463e8;
+  --color-brand-blue-strong: #174fd2;
+  --color-brand-blue-deep: #052b9f;
+  --color-brand-blue-dark: #031f78;
+  --color-brand-yellow: #f4c400;
+  --color-brand-yellow-soft: #fff4b8;
+  --color-brand-red: #e4474f;
+  --color-sky-blue: #58bfea;
+  --color-fresh-green: #5dbb73;
+
+  /* Surface */
+  --color-canvas: #ffffff;
+  --color-app-background: #f8faff;
+  --color-surface-soft-blue: #f1f5ff;
+  --color-surface-blue-tint: #eaf1ff;
+  --color-surface-soft-gray: #f4f6f9;
+  --color-surface-elevated: #ffffff;
+  --color-overlay-dark: rgba(4, 19, 58, 0.64);
+
+  /* Hairlines & Borders */
+  --color-hairline: #e5e9f1;
+  --color-hairline-blue: #d8e4ff;
+  --color-hairline-strong: #cbd2df;
+  --color-divider: #edf0f5;
+
+  /* Text */
+  --color-ink: #20242c;
+  --color-ink-strong: #101319;
+  --color-body: #515865;
+  --color-body-soft: #727a88;
+  --color-muted: #9aa1ad;
+  --color-on-blue: #ffffff;
+  --color-on-yellow: #082779;
+
+  /* Semantic */
+  --color-success: #2da66f;
+  --color-success-soft: #e9f8f0;
+  --color-warning: #f2a900;
+  --color-warning-soft: #fff5da;
+  --color-danger: #df454d;
+  --color-danger-soft: #fdecee;
+  --color-information: #2463e8;
+  --color-information-soft: #edf3ff;
+  --color-collaborator: #6d28d9;
+  --color-collaborator-soft: #f3e8ff;
+
+  /* Typography families */
+  --font-heading: "Poppins", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Typography scale */
+  --text-display-xl: 52px;
+  --text-display-lg: 40px;
+  --text-display-md: 32px;
+  --text-heading-xl: 26px;
+  --text-heading-lg: 22px;
+  --text-heading-md: 18px;
+  --text-heading-sm: 16px;
+  --text-body-lg: 16px;
+  --text-body-md: 14px;
+  --text-body-sm: 13px;
+  --text-label: 12px;
+  --text-caption: 11px;
+  --text-button: 14px;
+  --text-badge: 10px;
+
+  /* Spacing */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-xxl: 32px;
+  --space-section: 40px;
+  --space-hero: 64px;
+
+  /* Border radius */
+  --rounded-xs: 4px;
+  --rounded-sm: 8px;
+  --rounded-md: 12px;
+  --rounded-lg: 16px;
+  --rounded-xl: 20px;
+  --rounded-xxl: 28px;
+  --rounded-full: 9999px;
+
+  /* Elevation */
+  --shadow-soft-card: 0 3px 12px rgba(22, 55, 122, 0.07);
+  --shadow-raised-card: 0 8px 24px rgba(20, 54, 126, 0.12);
+  --shadow-floating-action: 0 8px 20px rgba(36, 99, 232, 0.28);
+  --shadow-nav: 0 -2px 12px rgba(22, 55, 122, 0.06);
+
+  /* Layout */
+  --gutter-mobile: 16px;
+  --gutter-mobile-wide: 20px;
+  --content-max-width: 1280px;
+  --sidebar-width: 260px;
+  --header-height: 56px;
+  --bottom-nav-height: 72px;
+
+  /* Breakpoints (for reference in JS) */
+  --bp-compact: 350px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+  --bp-wide: 1440px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+}

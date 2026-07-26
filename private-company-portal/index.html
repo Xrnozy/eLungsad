@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eLunsad — Private Company Portal</title>
+  <script src="../shared/js/env-preload.js"></script>
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/utilities.css">
+  <link rel="stylesheet" href="../shared/css/portal-desktop.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="page-shell">
+  <div class="portal-layout portal-layout--company" id="portal-root">
+    <aside class="portal-sidebar" aria-label="Private company portal navigation">
+      <div class="portal-sidebar__brand">
+        <img src="../logo.png" alt="" width="36" height="36">
+        <span>Company Portal</span>
+      </div>
+      <div class="portal-sidebar__context">
+        <p class="portal-sidebar__org">AgriTech Demo Corporation</p>
+        <p class="portal-sidebar__role">Commercialization · Simulation only</p>
+      </div>
+      <p class="portal-sidebar__nav-label">Commercialization</p>
+      <nav class="portal-sidebar__nav">
+        <button type="button" class="sidebar-nav-item sidebar-nav-item--active" data-module="dashboard" data-module-title="Dashboard" data-module-subtitle="Discovery and negotiation overview" data-icon="dashboard">Dashboard</button>
+        <button type="button" class="sidebar-nav-item" data-module="discovery" data-module-title="Research discovery" data-module-subtitle="Visibility-permitted public summaries" data-icon="search">Research discovery</button>
+        <button type="button" class="sidebar-nav-item" data-module="access" data-module-title="Protected access" data-module-subtitle="NDA and confidential technical data" data-icon="visibility">Protected access</button>
+        <button type="button" class="sidebar-nav-item" data-module="interest" data-module-title="Expression of interest" data-module-subtitle="Formal notice to rights holders" data-icon="submit">Expression of interest</button>
+        <button type="button" class="sidebar-nav-item" data-module="agreements" data-module-title="Agreement tracker" data-module-subtitle="Licensing, sponsorship, investment" data-icon="research">Agreement tracker</button>
+      </nav>
+      <div class="p-md"><a href="../index.html" class="button-text">← Back to launcher</a></div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-header">
+        <div>
+          <button type="button" class="portal-mobile-nav-toggle" data-mobile-nav-toggle aria-label="Open menu" data-icon="menu"></button>
+          <h1 class="portal-header__title" data-module-title>Dashboard</h1>
+          <p class="portal-header__subtitle" data-module-subtitle>Discovery and negotiation overview</p>
+        </div>
+        <div class="portal-header__actions">
+          <div data-auth-slot></div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <div data-module-panel="dashboard">
+          <div class="no-buy-notice" role="note">
+            <div class="no-buy-notice__icon" data-icon="check"></div>
+            <div>
+              <p class="queue-row__title" style="margin-bottom:var(--space-xs)">No direct purchase of research</p>
+              <p class="text-body-soft" style="font-size:var(--text-body-sm)">Commercialization follows: <strong>Expression of interest</strong> → <strong>Rights-holder verification</strong> → <strong>DOST/TAPI-facilitated negotiation</strong> → <strong>Documented agreement</strong>. Student and institutional rights are reviewed at every step.</p>
+            </div>
+          </div>
+
+          <div class="workflow-steps" aria-label="Commercialization workflow">
+            <span class="workflow-step workflow-step--done"><span class="workflow-step__num">1</span> Discover</span>
+            <span class="workflow-step__arrow">→</span>
+            <span class="workflow-step workflow-step--active"><span class="workflow-step__num">2</span> Protected access</span>
+            <span class="workflow-step__arrow">→</span>
+            <span class="workflow-step"><span class="workflow-step__num">3</span> Expression of interest</span>
+            <span class="workflow-step__arrow">→</span>
+            <span class="workflow-step"><span class="workflow-step__num">4</span> Rights verification</span>
+            <span class="workflow-step__arrow">→</span>
+            <span class="workflow-step"><span class="workflow-step__num">5</span> Agreement</span>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="stat-card">
+              <div class="stat-card__icon" data-icon="search"></div>
+              <p class="stat-card__label">Discoverable research</p>
+              <p class="stat-card__value" data-company-stat="discoverable">—</p>
+              <p class="stat-card__hint">Public &amp; commercialization-ready</p>
+            </div>
+            <div class="stat-card stat-card--warning">
+              <div class="stat-card__icon" data-icon="visibility"></div>
+              <p class="stat-card__label">NDA requests pending</p>
+              <p class="stat-card__value" data-company-stat="nda-pending">—</p>
+            </div>
+            <div class="stat-card stat-card--info">
+              <div class="stat-card__icon" data-icon="submit"></div>
+              <p class="stat-card__label">Expressions of interest</p>
+              <p class="stat-card__value" data-company-stat="eoi">—</p>
+            </div>
+            <div class="stat-card stat-card--success">
+              <div class="stat-card__icon" data-icon="research"></div>
+              <p class="stat-card__label">Active negotiations</p>
+              <p class="stat-card__value" data-company-stat="negotiations">—</p>
+            </div>
+          </div>
+
+          <section class="portal-section">
+            <div class="portal-section__header">
+              <h2 class="portal-section__title">Recommended for your sector</h2>
+              <button type="button" class="button-text" data-module-jump="discovery">Browse all</button>
+            </div>
+            <div data-company-recommended>
+              <p class="text-body-soft">Sign in as a company partner to load discoverable research.</p>
+            </div>
+          </section>
+
+          <aside class="portal-section">
+            <h2 class="portal-section__title">Your pending request</h2>
+            <div class="information-card" data-company-pending-case>
+              <p class="text-body-soft">No active requests.</p>
+            </div>
+            <p class="form-help-card mt-md" style="margin-top:var(--space-md)">After NDA approval, you may submit a formal expression of interest for licensing, sponsorship, or investment.</p>
+          </aside>
+        </div>
+
+        <div class="hidden" data-module-panel="discovery">
+          <div data-discovery-live>
+            <p class="text-body-soft p-md">Sign in as a company partner to browse discoverable research.</p>
+          </div>
+          <p class="text-body-soft text-center mt-lg" style="font-size:var(--text-caption)">Confidential records never appear in discovery. RLS enforced in Supabase.</p>
+        </div>
+
+        <div class="hidden" data-module-panel="access">
+          <div class="information-card">
+            <h2 class="section-title">Request protected access</h2>
+            <p class="text-body-soft mb-md">When public summaries are insufficient, submit an NDA request. Approved access is logged and time-bound.</p>
+            <div class="form-field">
+              <label for="nda-research">Research record</label>
+              <select id="nda-research" class="select-input">
+                <option value="">Loading…</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="nda-purpose">Purpose of access</label>
+              <textarea id="nda-purpose" class="text-input" rows="3" style="min-height:80px;padding-top:12px" placeholder="Describe intended commercial evaluation (no purchase commitment)"></textarea>
+            </div>
+            <button type="button" class="button-primary" data-submit-nda>Submit NDA request</button>
+          </div>
+        </div>
+
+        <div class="hidden" data-module-panel="interest">
+          <div class="form-help-card mb-lg">Expression of interest formally notifies rights holders. It does not transfer ownership or grant a license.</div>
+          <div class="information-card">
+            <h2 class="section-title">Submit expression of interest</h2>
+            <div class="form-field">
+              <label for="eoi-type">Interest type</label>
+              <select id="eoi-type" class="select-input">
+                <option value="licensing">Licensing</option>
+                <option value="sponsorship">Sponsorship / pilot support</option>
+                <option value="investment">Investment (no automatic ownership transfer)</option>
+                <option value="acquisition">Acquisition discussion (facilitated)</option>
+              </select>
+            </div>
+            <div data-interest-live class="mt-lg">
+              <p class="text-body-soft">Cases ready for expression of interest appear here after NDA approval.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden" data-module-panel="agreements">
+          <div class="review-queue">
+            <div class="review-queue__header"><h2 class="review-queue__title">Agreement tracker</h2></div>
+            <div data-agreements-live>
+              <div class="empty-state">
+                <div class="empty-state__icon" data-icon="empty"></div>
+                <p class="empty-state__title">No agreements in progress</p>
+                <p class="empty-state__text">Sign in to track negotiations and recorded agreements.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="simulation-footer">eLunsad simulation — not an official government system</footer>
+    </div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

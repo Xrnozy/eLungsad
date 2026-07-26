@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eLunsad — Demo Portal Launcher</title>
+  <link rel="stylesheet" href="shared/css/tokens.css">
+  <link rel="stylesheet" href="shared/css/base.css">
+  <link rel="stylesheet" href="shared/css/components.css">
+  <link rel="stylesheet" href="shared/css/utilities.css">
+</head>
+<body class="page-shell page-shell--launcher">
+  <header class="launcher-hero">
+    <div class="launcher-hero__inner">
+      <div class="launcher-hero__content">
+        <div class="launcher-hero__badges">
+          <span class="launcher-hero__badge">Phase 12 — demo ready</span>
+          <span class="launcher-hero__badge launcher-hero__badge--accent">6 portals</span>
+        </div>
+        <img src="logo.png" alt="eLunsad" class="launcher-hero__logo" width="320" height="122">
+        <p class="launcher-hero__subtitle">
+          Bridging student research to national impact. Choose a portal to explore the mobile student experience or an organization workspace.
+        </p>
+      </div>
+      <div class="launcher-hero__graphic" aria-hidden="true">
+        <span class="launcher-hero__ring launcher-hero__ring--outer"></span>
+        <span class="launcher-hero__ring launcher-hero__ring--mid"></span>
+        <span class="launcher-hero__ring launcher-hero__ring--inner"></span>
+        <span class="launcher-hero__arc"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container launcher-main">
+    <h2 class="section-title font-heading launcher-main__title">
+      Available portals
+    </h2>
+    <div class="grid-3 launcher-grid">
+      <article class="portal-card">
+        <p class="portal-card__role">Student</p>
+        <h3 class="portal-card__title">Mobile App Simulation</h3>
+        <p class="portal-card__desc">
+          Mobile-sized student experience for research submission, co-authors, visibility, and secure records.
+        </p>
+        <a href="mobile/index.html" class="button-primary">Open portal</a>
+      </article>
+
+      <article class="portal-card">
+        <p class="portal-card__role">School</p>
+        <h3 class="portal-card__title">School Portal</h3>
+        <p class="portal-card__desc">
+          Adviser verification, research office compliance, endorsement, independent track, and escalation.
+        </p>
+        <a href="school-portal/index.html" class="button-primary">Open portal</a>
+      </article>
+
+      <article class="portal-card">
+        <p class="portal-card__role">DOST</p>
+        <h3 class="portal-card__title">DOST Portal</h3>
+        <p class="portal-card__desc">
+          Completeness screening, technical evaluation, similarity review, shortlisting, and problem matching.
+        </p>
+        <a href="dost-portal/index.html" class="button-primary">Open portal</a>
+      </article>
+
+      <article class="portal-card">
+        <p class="portal-card__role">Government</p>
+        <h3 class="portal-card__title">Government Portal</h3>
+        <p class="portal-card__desc">
+          Post operational needs, review matches, run pilots, and recommend adoption for LGU and agency users.
+        </p>
+        <a href="government-portal/index.html" class="button-primary">Open portal</a>
+      </article>
+
+      <article class="portal-card">
+        <p class="portal-card__role">Private sector</p>
+        <h3 class="portal-card__title">Private Company Portal</h3>
+        <p class="portal-card__desc">
+          Research discovery, protected access requests, expressions of interest, and facilitated negotiation.
+        </p>
+        <a href="private-company-portal/index.html" class="button-primary">Open portal</a>
+      </article>
+
+      <article class="portal-card">
+        <p class="portal-card__role">Citizen</p>
+        <h3 class="portal-card__title">Citizen Report Portal</h3>
+        <p class="portal-card__desc">
+          Submit non-emergency community problems for government validation. Not an emergency dispatch system.
+        </p>
+        <a href="citizen-report-portal/index.html" class="button-primary">Open portal</a>
+      </article>
+    </div>
+
+    <p class="text-center launcher-meta">
+      <a href="showcase.html" class="launcher-meta__highlight">Multi-account showcase</a>
+      · <a href="login.html">Sign in</a>
+      · <a href="spec/spec.md">View specification</a>
+      · <a href="docs/demo-walkthrough.md">Demo walkthrough</a>
+      · Phase 12 — testing and deployment
+    </p>
+  </main>
+
+  <footer class="simulation-footer">
+    eLunsad simulation — not an official government system
+  </footer>
+</body>
+</html>

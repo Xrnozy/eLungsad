@@ -1,0 +1,128 @@
+/* Government portal — LGU / agency adoption (eGovPH design system) */
+
+.portal-layout--government .portal-welcome {
+  background: linear-gradient(135deg, var(--color-surface-soft-blue) 0%, var(--color-canvas) 55%);
+  border-color: var(--color-hairline-blue);
+}
+
+.portal-layout--government .portal-welcome__greeting {
+  font-size: var(--text-heading-lg);
+  letter-spacing: -0.2px;
+}
+
+.portal-layout--government .portal-promo {
+  background: linear-gradient(135deg, var(--color-brand-blue-deep) 0%, var(--color-brand-blue) 72%);
+  color: var(--color-on-blue);
+  border: none;
+  box-shadow: var(--shadow-soft-card);
+}
+
+.portal-layout--government .portal-promo__title,
+.portal-layout--government .portal-promo__text {
+  color: var(--color-on-blue);
+}
+
+.portal-layout--government .portal-promo__text {
+  opacity: 0.92;
+}
+
+.portal-layout--government .stat-card {
+  border-color: var(--color-hairline);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.portal-layout--government .stat-card:hover {
+  border-color: var(--color-hairline-blue);
+  box-shadow: var(--shadow-soft-card);
+}
+
+.portal-layout--government .match-card {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-soft-card);
+}
+
+.portal-layout--government .match-card__score {
+  background: var(--color-surface-soft-blue);
+  border-radius: var(--rounded-md);
+  padding: var(--space-sm) var(--space-md);
+  min-width: 64px;
+  text-align: center;
+}
+
+.portal-layout--government .match-card__score-value {
+  color: var(--color-brand-blue);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.portal-layout--government .empty-state {
+  background: var(--color-surface-soft-blue);
+  border: 1px dashed var(--color-hairline-blue);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+}
+
+.pilot-progress-bar {
+  height: 8px;
+  background: var(--color-surface-soft-gray);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  margin: var(--space-sm) 0;
+}
+
+.pilot-progress-bar__fill {
+  height: 100%;
+  background: var(--color-brand-blue);
+  border-radius: var(--rounded-full);
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-xs) 0;
+  font-size: 14px;
+}
+
+.discussion-thread {
+  background: var(--color-surface-soft-blue);
+  border-radius: var(--rounded-md);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.discussion-message {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.discussion-message:last-child {
+  border-bottom: none;
+}
+
+.discussion-message__author {
+  font-weight: 600;
+  font-size: 13px;
+  margin: 0;
+  color: var(--color-brand-blue-strong);
+}
+
+.discussion-message__body {
+  margin: 4px 0;
+  font-size: 14px;
+  color: var(--color-body);
+}
+
+.discussion-message__time {
+  font-size: 12px;
+  color: var(--color-body-soft);
+  margin: 0;
+}
+
+.milestone-list {
+  background: var(--color-surface-soft-blue);
+  border-radius: var(--rounded-md);
+  padding: var(--space-sm) var(--space-md);
+}

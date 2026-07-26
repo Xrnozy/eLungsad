@@ -1,26 +1,11 @@
 {
-  "name": "e-innovation",
+  "name": "elunsad",
   "private": true,
-  "workspaces": [
-    "packages/*",
-    "api",
-    "apps/*"
-  ],
+  "type": "module",
   "scripts": {
-    "build": "npm run build -w @e-innovation/contracts && npm run build -w @e-innovation/api && npm run build -w @e-innovation/web",
-    "dev:api": "npm run dev -w @e-innovation/api",
-    "demo": "npm run dev -w @e-innovation/web",
-    "dev:web": "cross-env VITE_SIMULATION_MODE=true npm run dev -w @e-innovation/web",
-    "dev:student": "cross-env VITE_SIMULATION_MODE=true npm run dev -w @e-innovation/web",
-    "dev:mobile": "npm run start -w @e-innovation/mobile",
-    "harness": "npm run harness -w @e-innovation/api",
-    "typecheck": "npm run typecheck -ws --if-present"
-  },
-  "devDependencies": {
-    "concurrently": "^9.1.2",
-    "cross-env": "^7.0.3"
-  },
-  "engines": {
-    "node": ">=20"
+    "config": "node scripts/generate-config.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "smoke": "node scripts/run-smoke-checks.mjs",
+    "test": "node scripts/run-smoke-checks.mjs"
   }
 }

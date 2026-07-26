@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eLunsad — Student Mobile</title>
+  <script src="../shared/js/env-preload.js"></script>
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/utilities.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <div class="mobile-frame-wrapper" id="portal-root">
+    <div class="mobile-frame">
+      <div class="mobile-frame__chrome">
+        <img src="../logo.png" alt="" class="mobile-frame__logo" width="20" height="20">
+        <span>eLunsad Student — 390px simulation</span>
+      </div>
+      <div class="mobile-frame__body">
+
+        <!-- Home -->
+        <div class="mobile-view mobile-view--active" data-view="home">
+          <header class="app-header-home">
+            <div class="row-between">
+              <div>
+                <p class="app-header-home__greeting" data-auth-greeting>Mabuhay, Maria Santos</p>
+                <p class="app-header-home__meta">University of Makati · Verified student</p>
+              </div>
+              <button type="button" class="button-icon notification-button" aria-label="Notifications" data-view-jump="notifications" data-icon="notifications"></button>
+            </div>
+          </header>
+
+          <section class="mobile-section">
+            <div class="badge-row" data-status-badges>
+              <span class="status-badge status-badge--draft">Draft</span>
+            </div>
+
+            <h2 class="section-title">Services</h2>
+            <div class="service-grid">
+              <button type="button" class="service-tile" data-action="new-submission">
+                <span class="service-icon-circle" data-icon="filePlus"></span>
+                <span class="service-tile__label">Submit research</span>
+              </button>
+              <button type="button" class="service-tile" data-action="continue-draft">
+                <span class="service-icon-circle" data-icon="clipboard"></span>
+                <span class="service-tile__label">Continue draft</span>
+              </button>
+              <button type="button" class="service-tile" data-action="continue-draft">
+                <span class="service-icon-circle" data-icon="upload"></span>
+                <span class="service-tile__label">Upload paper</span>
+              </button>
+              <button type="button" class="service-tile" data-action="continue-draft">
+                <span class="service-icon-circle" data-icon="authors"></span>
+                <span class="service-tile__label">Co-authors</span>
+              </button>
+              <button type="button" class="service-tile" data-action="continue-draft">
+                <span class="service-icon-circle" data-icon="visibility"></span>
+                <span class="service-tile__label">Visibility</span>
+              </button>
+              <button type="button" class="service-tile" data-action="secure-record">
+                <span class="service-icon-circle" data-icon="secureRecord"></span>
+                <span class="service-tile__label">Secure record</span>
+              </button>
+              <button type="button" class="service-tile" data-action="version-history">
+                <span class="service-icon-circle" data-icon="history"></span>
+                <span class="service-tile__label">Versions</span>
+              </button>
+              <button type="button" class="service-tile" data-sheet="More services">
+                <span class="service-icon-circle" data-icon="layoutGrid"></span>
+                <span class="service-tile__label">More</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="mobile-section">
+            <div class="campaign-banner">
+              <p class="campaign-banner__title">From research to real impact</p>
+              <p class="campaign-banner__text">Complete verification to enter the DOST evaluation pipeline and match with government needs.</p>
+            </div>
+          </section>
+
+          <section class="mobile-section">
+            <h2 class="section-title">Recent activity</h2>
+            <div data-home-recent>
+              <div class="information-card">
+                <p class="text-body-soft">Loading your research…</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- My Research -->
+        <div class="mobile-view" data-view="research">
+          <header class="app-header-standard app-header-standard--subtle">
+            <a href="../index.html" class="app-header-standard__back" aria-label="Back to launcher" data-icon="back"></a>
+            <div class="app-header-standard__center">
+              <h1 class="app-header-standard__title">My Research</h1>
+              <p class="app-header-standard__subtitle">Drafts and submitted studies</p>
+            </div>
+            <span style="width:44px"></span>
+          </header>
+          <section class="mobile-section research-view">
+            <div class="research-section">
+              <div class="research-section__header">
+                <span class="research-section__icon" data-icon="research" aria-hidden="true"></span>
+                <div class="research-section__text">
+                  <h2 class="research-section__title">Drafts</h2>
+                  <p class="research-section__sub">Continue or revise in-progress work</p>
+                </div>
+                <span class="research-section__count" data-research-drafts-count aria-hidden="true">0</span>
+              </div>
+              <div class="research-card-list" data-research-drafts>
+                <p class="text-body-soft">Loading drafts…</p>
+              </div>
+            </div>
+            <div class="research-section">
+              <div class="research-section__header">
+                <span class="research-section__icon" data-icon="clipboard" aria-hidden="true"></span>
+                <div class="research-section__text">
+                  <h2 class="research-section__title">Submitted</h2>
+                  <p class="research-section__sub">Studies in the verification pipeline</p>
+                </div>
+                <span class="research-section__count" data-research-submitted-count aria-hidden="true">0</span>
+              </div>
+              <div class="research-card-list" data-research-submitted>
+                <p class="text-body-soft">Loading submitted studies…</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Opportunities -->
+        <div class="mobile-view" data-view="opportunities">
+          <header class="app-header-standard app-header-standard--subtle">
+            <span style="width:44px"></span>
+            <div class="app-header-standard__center">
+              <h1 class="app-header-standard__title">Opportunities</h1>
+              <p class="app-header-standard__subtitle">Matches &amp; commercialization</p>
+            </div>
+            <span style="width:44px"></span>
+          </header>
+          <section class="mobile-section opportunities-view" data-opportunities-live>
+            <div class="empty-state">
+              <div class="empty-state__icon" data-icon="opportunities"></div>
+              <p class="empty-state__title">No matches yet</p>
+              <p class="empty-state__text">Government problems matching your research will appear here after DOST evaluation.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Notifications -->
+        <div class="mobile-view" data-view="notifications">
+          <header class="app-header-standard">
+            <span style="width:44px"></span>
+            <h1 class="app-header-standard__title">Notifications</h1>
+            <span style="width:44px"></span>
+          </header>
+          <section class="mobile-section notifications-view">
+            <div class="notifications-list">
+              <article class="notifications-item notifications-item--unread notifications-item--warning">
+                <span class="notifications-item__icon" data-icon="authors" aria-hidden="true"></span>
+                <div class="notifications-item__body">
+                  <div class="notifications-item__title-row">
+                    <p class="notifications-item__title">Co-author confirmation pending</p>
+                    <span class="notifications-item__unread" aria-label="Unread"></span>
+                  </div>
+                  <p class="notifications-item__meta">Juan Dela Cruz has not responded</p>
+                  <span class="notifications-deadline-chip">3 days left</span>
+                </div>
+              </article>
+              <article class="notifications-item notifications-item--info">
+                <span class="notifications-item__icon" data-icon="clipboard" aria-hidden="true"></span>
+                <div class="notifications-item__body">
+                  <p class="notifications-item__title">Adviser review reminder</p>
+                  <p class="notifications-item__meta">Dr. Ana Reyes · School of Engineering</p>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- Profile -->
+        <div class="mobile-view" data-view="profile">
+          <header class="app-header-standard">
+            <span style="width:44px"></span>
+            <h1 class="app-header-standard__title">Profile</h1>
+            <span style="width:44px"></span>
+          </header>
+          <section class="mobile-section profile-view">
+            <div class="profile-hero-card profile-summary-card">
+              <div class="profile-hero-card__header">
+                <div class="profile-avatar" aria-hidden="true" data-auth-profile-avatar>MS</div>
+                <div class="profile-hero-card__identity">
+                  <h2 class="profile-hero-card__name" data-auth-profile-name>Maria Santos</h2>
+                  <span class="status-badge status-badge--success profile-hero-card__badge">
+                    <span class="profile-badge-icon" data-icon="check"></span>
+                    Verified student
+                  </span>
+                </div>
+              </div>
+              <ul class="profile-meta-list">
+                <li class="profile-meta-row">
+                  <span class="profile-meta-row__icon profile-meta-row__icon--email" aria-hidden="true"></span>
+                  <span class="profile-meta-row__text" data-auth-profile-email>maria.santos@student.umak.edu.ph</span>
+                </li>
+                <li class="profile-meta-row">
+                  <span class="profile-meta-row__icon" data-icon="building" aria-hidden="true"></span>
+                  <span class="profile-meta-row__text">University of Makati</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="profile-section">
+              <h3 class="profile-section__title">Account</h3>
+              <div data-auth-account-slot class="mb-md"></div>
+              <div class="form-field">
+                <label for="profile-email">Email</label>
+                <input type="email" id="profile-email" class="text-input text-input--readonly" value="maria.santos@student.umak.edu.ph" readonly>
+                <p class="profile-field-hint">Managed by your institution</p>
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <h3 class="profile-section__title">Settings</h3>
+              <div class="profile-settings-list information-card">
+                <button type="button" class="profile-settings-row" disabled>
+                  <span class="profile-settings-row__icon" data-icon="shield"></span>
+                  <span class="profile-settings-row__label">Privacy</span>
+                  <span class="profile-settings-row__chevron" data-icon="chevron"></span>
+                </button>
+                <button type="button" class="profile-settings-row" disabled>
+                  <span class="profile-settings-row__icon" data-icon="notifications"></span>
+                  <span class="profile-settings-row__label">Notifications</span>
+                  <span class="profile-settings-row__chevron" data-icon="chevron"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+      <div id="submission-wizard" class="submission-wizard" hidden aria-hidden="true"></div>
+
+      <nav class="bottom-navigation" aria-label="Main navigation">
+        <button type="button" class="bottom-nav-item bottom-nav-item--active" data-view="home" aria-current="page">
+          <span data-icon="home"></span>
+          Home
+        </button>
+        <button type="button" class="bottom-nav-item" data-view="research">
+          <span data-icon="research"></span>
+          Research
+        </button>
+        <div class="bottom-nav-center-item">
+          <button type="button" class="floating-id-action" aria-label="View secure record" data-action="secure-record">
+            <span data-icon="secureRecord"></span>
+          </button>
+          <span class="bottom-nav-item bottom-nav-item--label">Record</span>
+        </div>
+        <button type="button" class="bottom-nav-item" data-view="opportunities">
+          <span data-icon="opportunities"></span>
+          Opportunities
+        </button>
+        <button type="button" class="bottom-nav-item" data-view="profile">
+          <span data-icon="profile"></span>
+          Profile
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <footer class="simulation-footer">
+    eLunsad simulation — not an official government system · <a href="../index.html">Back to launcher</a>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

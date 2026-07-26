@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eLunsad — DOST Portal</title>
+  <script src="../shared/js/env-preload.js"></script>
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/utilities.css">
+  <link rel="stylesheet" href="../shared/css/portal-desktop.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="page-shell">
+  <div class="portal-layout portal-layout--dost" id="portal-root">
+    <aside class="portal-sidebar" aria-label="DOST portal navigation">
+      <div class="portal-sidebar__brand">
+        <img src="../logo.png" alt="" width="36" height="36">
+        <span>DOST Portal</span>
+      </div>
+      <div class="portal-sidebar__context">
+        <p class="portal-sidebar__org">DOST-PCIEERD · National evaluation</p>
+        <p class="portal-sidebar__role">Technical screening and matching (simulation)</p>
+      </div>
+      <p class="portal-sidebar__nav-label">Evaluation pipeline</p>
+      <nav class="portal-sidebar__nav">
+        <button type="button" class="sidebar-nav-item sidebar-nav-item--active" data-module="dashboard" data-module-title="Dashboard" data-module-subtitle="National research evaluation pipeline" data-icon="dashboard">Dashboard</button>
+        <button type="button" class="sidebar-nav-item" data-module="screening" data-module-title="Completeness screening" data-module-subtitle="Files, metadata, and disclosure check" data-icon="check">Completeness screening</button>
+        <button type="button" class="sidebar-nav-item" data-module="evaluation" data-module-title="Technical review" data-module-subtitle="Scorecard and evaluator assignment" data-icon="research">Technical review</button>
+        <button type="button" class="sidebar-nav-item" data-module="similarity" data-module-title="Similarity review" data-module-subtitle="Reviewer aid — not plagiarism verdict" data-icon="search">Similarity review</button>
+        <button type="button" class="sidebar-nav-item" data-module="matching" data-module-title="Problem matching" data-module-subtitle="Government and LGU need alignment" data-icon="opportunities">Problem matching</button>
+        <button type="button" class="sidebar-nav-item" data-module="shortlist" data-module-title="Shortlist research" data-module-subtitle="Pilot and commercialization candidates" data-icon="queue">Shortlist research</button>
+      </nav>
+      <div class="p-md"><a href="../index.html" class="button-text">← Back to launcher</a></div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-header">
+        <div>
+          <button type="button" class="portal-mobile-nav-toggle" data-mobile-nav-toggle aria-label="Open menu" data-icon="menu"></button>
+          <h1 class="portal-header__title" data-module-title>Dashboard</h1>
+          <p class="portal-header__subtitle" data-module-subtitle>National research evaluation pipeline</p>
+        </div>
+        <div class="portal-header__actions">
+          <div class="portal-search"><span data-icon="search"></span> Search submissions…</div>
+          <div data-auth-slot></div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <div data-module-panel="dashboard">
+          <div class="portal-welcome">
+            <div>
+              <p class="portal-welcome__greeting">Evaluation pipeline · PCIEERD</p>
+              <p class="portal-welcome__meta">Screen endorsed and independent-track research, assign reviewers, and move eligible records toward government matching and pilot recommendations.</p>
+            </div>
+          </div>
+
+          <div class="pipeline-strip" aria-label="Pipeline stages">
+            <div class="pipeline-step pipeline-step--done"><span class="pipeline-step__count">5</span>Screening</div>
+            <div class="pipeline-step pipeline-step--active"><span class="pipeline-step__count">4</span>Evaluation</div>
+            <div class="pipeline-step"><span class="pipeline-step__count">2</span>Similarity</div>
+            <div class="pipeline-step"><span class="pipeline-step__count">1</span>Matching</div>
+            <div class="pipeline-step"><span class="pipeline-step__count">3</span>Shortlist</div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="stat-card stat-card--warning">
+              <div class="stat-card__icon" data-icon="queue"></div>
+              <p class="stat-card__label">Awaiting screening</p>
+              <p class="stat-card__value" data-dost-stat="screening">—</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__icon" data-icon="research"></div>
+              <p class="stat-card__label">In technical review</p>
+              <p class="stat-card__value" data-dost-stat="evaluation">—</p>
+            </div>
+            <div class="stat-card stat-card--info">
+              <div class="stat-card__icon" data-icon="opportunities"></div>
+              <p class="stat-card__label">Eligible / shortlisted</p>
+              <p class="stat-card__value" data-dost-stat="eligible">—</p>
+            </div>
+            <div class="stat-card stat-card--success">
+              <div class="stat-card__icon" data-icon="check"></div>
+              <p class="stat-card__label">Matched</p>
+              <p class="stat-card__value" data-dost-stat="matched">—</p>
+            </div>
+          </div>
+
+          <div class="portal-workspace portal-workspace--split" data-dost-dashboard-queues>
+            <section class="portal-section">
+              <div class="portal-section__header">
+                <h2 class="portal-section__title">Evaluation pipeline</h2>
+                <button type="button" class="button-text" data-action="open-screening">Open screening</button>
+              </div>
+              <p class="text-body-soft">Live queues load when signed in. Use <strong>Completeness screening</strong> and <strong>Technical review</strong> modules for actions.</p>
+              <button type="button" class="button-soft mt-md" data-action="open-evaluation">Open technical review</button>
+            </section>
+            <aside class="research-panel">
+              <div class="research-panel__header">
+                <p class="research-panel__title">Pipeline stages</p>
+                <p class="research-panel__abstract">Screening → evaluation → eligible → match</p>
+              </div>
+              <div class="research-panel__body">
+                <p class="text-body-soft">Mark eligible after scorecard. Create a documented match to an open government need in <strong>Problem matching</strong>.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="hidden" data-module-panel="screening">
+          <div data-screening-live>
+            <div class="alert-banner alert-banner--info">
+              <div class="alert-banner__content">Sign in as DOST staff to load the live screening queue.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden" data-module-panel="evaluation">
+          <div data-evaluation-live>
+            <div class="alert-banner alert-banner--info">
+              <div class="alert-banner__content">Sign in as DOST staff to load the live evaluation queue and scorecard.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden" data-module-panel="similarity">
+          <div class="similarity-notice"><strong>Reviewer aid only.</strong> Similarity grouping helps evaluators compare related work. It must never automatically label a submission as plagiarism.</div>
+          <div class="similarity-group">
+            <p class="queue-row__title">Group A — Irrigation and soil sensing (2 records)</p>
+            <p class="queue-row__meta">Smart Irrigation for Smallholder Farms · Related thesis from UP Los Baños (2019) — manual review required</p>
+            <button type="button" class="button-soft mt-md" data-placeholder-action>Open comparison view</button>
+          </div>
+        </div>
+
+        <div class="hidden" data-module-panel="matching">
+          <div data-matching-live>
+            <div class="alert-banner alert-banner--info">
+              <div class="alert-banner__content">Sign in as DOST staff to match eligible research with government needs.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden" data-module-panel="shortlist">
+          <div data-shortlist-live>
+            <p class="text-body-soft p-md">Sign in as DOST staff to manage shortlist.</p>
+          </div>
+          <div class="portal-section mt-xl">
+            <h2 class="portal-section__title">Commercialization referral (DOST-TAPI)</h2>
+            <p class="text-body-soft mb-md">Refer eligible research to the commercialization track. Companies discover referred records through the private company portal.</p>
+            <div data-commercialization-referrals></div>
+          </div>
+          <div class="portal-section mt-xl">
+            <h2 class="portal-section__title">Active commercialization cases</h2>
+            <p class="text-body-soft mb-md">Approve NDAs, verify rights, and record facilitated agreements. No direct purchase — expression of interest only.</p>
+            <div data-commercialization-cases></div>
+          </div>
+        </div>
+      </main>
+      <footer class="simulation-footer">eLunsad simulation — not an official government system</footer>
+    </div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

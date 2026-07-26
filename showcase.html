@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eLunsad — Multi-account showcase</title>
+  <link rel="stylesheet" href="shared/css/tokens.css">
+  <link rel="stylesheet" href="shared/css/base.css">
+  <link rel="stylesheet" href="shared/css/components.css">
+  <link rel="stylesheet" href="shared/css/utilities.css">
+</head>
+<body class="showcase-shell">
+  <header class="showcase-bar">
+    <div class="showcase-bar__brand">
+      <img src="logo.png" alt="" class="showcase-bar__logo" width="96" height="36">
+      <span class="showcase-bar__title">Showcase</span>
+    </div>
+
+    <div class="showcase-tabs" id="showcase-tabs" role="tablist" aria-label="Portal sessions"></div>
+
+    <div class="showcase-bar__actions">
+      <label class="showcase-layout-picker">
+        <span class="sr-only">Layout</span>
+        <select id="showcase-layout" class="text-input showcase-layout-select">
+          <option value="split-3">3-up split</option>
+          <option value="split-2">2-up split</option>
+          <option value="focus">Single (tabs)</option>
+        </select>
+      </label>
+      <button type="button" class="button-secondary" id="showcase-add-tab" title="Add portal pane">+ Pane</button>
+      <a href="index.html" class="button-text">Launcher</a>
+    </div>
+  </header>
+
+  <p class="showcase-hint">
+    Each pane has its own sign-in. Use demo password <strong>Demo@eLunsad2026</strong> — sign in once per pane with a different account.
+  </p>
+
+  <main class="showcase-stage showcase-stage--split-3" id="showcase-stage"></main>
+
+  <script type="module" src="js/showcase.js"></script>
+</body>
+</html>

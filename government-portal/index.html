@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eLunsad — Government Portal</title>
+  <script src="../shared/js/env-preload.js"></script>
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/utilities.css">
+  <link rel="stylesheet" href="../shared/css/portal-desktop.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="page-shell">
+  <div class="portal-layout portal-layout--government" id="portal-root">
+    <aside class="portal-sidebar" aria-label="Government portal navigation">
+      <div class="portal-sidebar__brand">
+        <img src="../logo.png" alt="" width="36" height="36">
+        <span>Government Portal</span>
+      </div>
+      <div class="portal-sidebar__context">
+        <p class="portal-sidebar__org">City Government of Makati — LGU</p>
+        <p class="portal-sidebar__role">Government planner · Makati City</p>
+      </div>
+      <p class="portal-sidebar__nav-label">Adoption workspace</p>
+      <nav class="portal-sidebar__nav">
+        <button type="button" class="sidebar-nav-item sidebar-nav-item--active" data-module="dashboard" data-module-title="Dashboard" data-module-subtitle="Operational needs and pilot overview" data-icon="dashboard">Dashboard</button>
+        <button type="button" class="sidebar-nav-item" data-module="needs" data-module-title="Post government need" data-module-subtitle="Community and operational problems" data-icon="submit">Post government need</button>
+        <button type="button" class="sidebar-nav-item" data-module="citizen-reports" data-module-title="Citizen reports" data-module-subtitle="Validate community problem reports" data-icon="report">Citizen reports</button>
+        <button type="button" class="sidebar-nav-item" data-module="matches" data-module-title="Matched research" data-module-subtitle="DOST-recommended solutions" data-icon="research">Matched research</button>
+        <button type="button" class="sidebar-nav-item" data-module="pilots" data-module-title="Pilot dashboard" data-module-subtitle="Milestones, evidence, feedback" data-icon="queue">Pilot dashboard</button>
+        <button type="button" class="sidebar-nav-item" data-module="adoption" data-module-title="Recommend adoption" data-module-subtitle="Scale successful pilots" data-icon="check">Recommend adoption</button>
+      </nav>
+      <div class="p-md"><a href="../index.html" class="button-text">← Back to launcher</a></div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-header">
+        <div>
+          <button type="button" class="portal-mobile-nav-toggle" data-mobile-nav-toggle aria-label="Open menu" data-icon="menu"></button>
+          <h1 class="portal-header__title" data-module-title>Dashboard</h1>
+          <p class="portal-header__subtitle" data-module-subtitle>Operational needs and pilot overview</p>
+        </div>
+        <div class="portal-header__actions">
+          <div data-auth-slot></div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <div data-module-panel="dashboard">
+          <div class="portal-welcome">
+            <div>
+              <p class="portal-welcome__greeting">Mabuhay, Makati City team</p>
+              <p class="portal-welcome__meta">Post real operational needs, review DOST-matched research, and run controlled pilots with clear milestones and adoption pathways.</p>
+            </div>
+            <button type="button" class="button-primary" data-action="open-needs">Post a government need</button>
+          </div>
+
+          <div class="portal-promo">
+            <p class="portal-promo__title">Connect research to field problems</p>
+            <p class="portal-promo__text">Validated needs enter the national matching pool. This is not emergency dispatch — use local hotlines for urgent incidents.</p>
+            <button type="button" class="button-secondary" style="background:rgba(255,255,255,0.95);border:none" data-placeholder-action>Learn how matching works</button>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="stat-card">
+              <div class="stat-card__icon" data-icon="submit"></div>
+              <p class="stat-card__label">Open needs</p>
+              <p class="stat-card__value" data-gov-stat="open-needs">—</p>
+            </div>
+            <div class="stat-card stat-card--info">
+              <div class="stat-card__icon" data-icon="research"></div>
+              <p class="stat-card__label">New matches</p>
+              <p class="stat-card__value" data-gov-stat="matches">—</p>
+            </div>
+            <div class="stat-card stat-card--warning">
+              <div class="stat-card__icon" data-icon="queue"></div>
+              <p class="stat-card__label">Citizen reports</p>
+              <p class="stat-card__value" data-gov-stat="reports">—</p>
+            </div>
+            <div class="stat-card stat-card--success">
+              <div class="stat-card__icon" data-icon="check"></div>
+              <p class="stat-card__label">Active pilots</p>
+              <p class="stat-card__value" data-gov-stat="pilots">—</p>
+            </div>
+          </div>
+
+          <div class="portal-workspace portal-workspace--split">
+            <section class="portal-section">
+              <div class="portal-section__header">
+                <h2 class="portal-section__title">Matched research for your needs</h2>
+                <button type="button" class="button-text" data-module-jump="matches">View all</button>
+              </div>
+              <div data-gov-dashboard-matches>
+                <p class="text-body-soft">Sign in to load live matches from DOST.</p>
+              </div>
+            </section>
+
+            <aside class="portal-section">
+              <h2 class="portal-section__title">Citizen reports</h2>
+              <p class="text-body-soft">Validate non-emergency community problems before converting them into government needs.</p>
+              <button type="button" class="button-soft mt-md" data-action="open-citizen-reports">Review citizen reports</button>
+            </aside>
+          </div>
+        </div>
+
+        <div class="hidden" data-module-panel="needs">
+          <div class="portal-welcome">
+            <div>
+              <p class="portal-welcome__greeting">Needs intake form</p>
+              <p class="portal-welcome__meta">Record location, affected users, urgency, budget range, and desired outcome. Validated problems enter the national matching pool.</p>
+            </div>
+          </div>
+          <div class="information-card">
+            <form data-gov-need-form>
+              <div class="form-field">
+                <label for="need-title">Problem title</label>
+                <input type="text" id="need-title" class="text-input" placeholder="e.g. Crop monitoring for smallholder rice farmers in Quezon" required minlength="5">
+              </div>
+              <div class="form-field">
+                <label for="need-location">Location / affected area</label>
+                <input type="text" id="need-location" class="text-input" placeholder="Municipality, barangay, or region">
+              </div>
+              <div class="form-field">
+                <label for="need-urgency">Urgency (non-emergency)</label>
+                <select id="need-urgency" class="select-input">
+                  <option value="routine">Routine operational need</option>
+                  <option value="seasonal">Seasonal / time-bound</option>
+                  <option value="long_term">Long-term capability gap</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="need-outcome">Desired outcome</label>
+                <textarea id="need-outcome" class="text-input" rows="3" style="min-height:80px;padding-top:12px" placeholder="What would success look like for farmers or communities?"></textarea>
+              </div>
+              <button type="submit" class="button-primary" data-gov-need-submit>Submit government need</button>
+            </form>
+          </div>
+          <div data-gov-needs-list></div>
+        </div>
+
+        <div class="hidden" data-module-panel="citizen-reports">
+          <div class="citizen-disclaimer" role="alert">
+            <strong>Not for emergencies.</strong> Validate community problem reports before converting them into government needs. For emergencies, use local hotlines.
+          </div>
+          <div data-citizen-validation-live>
+            <div class="alert-banner alert-banner--info">
+              <div class="alert-banner__content">Sign in as a government user to review citizen reports.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden" data-module-panel="matches">
+          <div data-matches-live>
+            <div class="alert-banner alert-banner--info">
+              <div class="alert-banner__content">Sign in to review DOST-matched research for your needs.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden" data-module-panel="pilots">
+          <div data-pilot-dashboard-live>
+            <div class="alert-banner alert-banner--info">
+              <div class="alert-banner__content">Sign in to manage pilot projects.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden" data-module-panel="adoption">
+          <div data-adoption-live>
+            <div class="empty-state">
+              <div class="empty-state__icon" data-icon="check"></div>
+              <p class="empty-state__title">No pilots ready for adoption</p>
+              <p class="empty-state__text">Complete pilot milestones and clearance checklist before recommending wider implementation.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="simulation-footer">eLunsad simulation — not an official government system</footer>
+    </div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

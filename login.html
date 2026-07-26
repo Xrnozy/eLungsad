@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="login-ready">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eLunsad — Sign in</title>
+  <script src="shared/js/env-preload.js"></script>
+  <style>
+    html.login-ready,
+    html.login-ready body {
+      min-height: 100%;
+      margin: 0;
+    }
+  </style>
+  <link rel="stylesheet" href="shared/css/tokens.css">
+  <link rel="stylesheet" href="shared/css/base.css">
+  <link rel="stylesheet" href="shared/css/components.css">
+  <link rel="stylesheet" href="shared/css/utilities.css">
+  <style>
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      background: linear-gradient(180deg, var(--color-surface-soft-blue) 0%, var(--color-canvas) 40%);
+    }
+
+    .login-card {
+      width: min(100%, 420px);
+      background: var(--color-canvas);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-soft-card);
+    }
+
+    .login-card__brand {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    .login-card__brand img {
+      height: 48px;
+      width: auto;
+      margin-bottom: var(--space-sm);
+    }
+
+    .login-card__title {
+      font-family: var(--font-heading);
+      font-size: var(--text-heading-lg);
+      font-weight: 700;
+      color: var(--color-ink);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .login-card__subtitle {
+      font-size: var(--text-body-sm);
+      color: var(--color-body-soft);
+      margin: 0;
+    }
+
+    .login-error {
+      margin-bottom: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      background: var(--color-danger-soft, #fde8e8);
+      color: var(--color-danger, #b42318);
+      font-size: var(--text-body-sm);
+    }
+
+    .login-demo-hint {
+      margin-top: var(--space-md);
+      font-size: var(--text-body-sm);
+      color: var(--color-body-soft);
+    }
+
+    .login-demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .login-footer {
+      margin-top: var(--space-lg);
+      text-align: center;
+    }
+
+    .login-portal-links {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--color-hairline);
+    }
+
+    .login-portal-links .category-chip {
+      text-decoration: none;
+    }
+
+    html.login-embedded,
+    html.login-embedded body {
+      height: 100%;
+      margin: 0;
+    }
+
+    html.login-embedded .login-page {
+      min-height: 100%;
+      height: 100%;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body class="page-shell">
+  <main class="login-page">
+    <div class="login-card">
+      <div class="login-card__brand">
+        <img src="logo.png" alt="eLunsad">
+        <h1 class="login-card__title">Sign in</h1>
+        <p class="login-card__subtitle">Access your eLunsad portal with a demo or live account.</p>
+      </div>
+
+      <div id="login-config-notice" class="form-help-card mb-md" hidden role="status">
+        <span>Supabase is not configured. Copy <code>.env.example</code> to <code>.env</code>, add your credentials, and run <code>npm run dev</code>. Portals still work in static demo mode without sign-in.</span>
+      </div>
+
+      <div id="login-error" class="login-error" hidden role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" class="text-input" autocomplete="username" required>
+        </div>
+        <div class="form-field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" class="text-input" autocomplete="current-password" required>
+        </div>
+        <button type="submit" id="login-submit" class="button-primary" style="width:100%">Sign in</button>
+      </form>
+
+      <p class="login-demo-hint">
+        Use demo accounts from seed — password <strong>Demo@eLunsad2026</strong>
+      </p>
+      <div id="demo-chips" class="login-demo-chips">
+        <button type="button" class="category-chip" data-demo-email="maria.santos@student.umak.edu.ph">Maria (student)</button>
+        <button type="button" class="category-chip" data-demo-email="research.office@umak.edu.ph">Research office</button>
+        <button type="button" class="category-chip" data-demo-email="evaluator@dost.gov.ph">DOST evaluator</button>
+      </div>
+
+      <p class="login-footer">
+        <a href="index.html" class="button-text">← Back to launcher</a>
+      </p>
+
+      <div id="login-portal-links" class="login-portal-links" hidden>
+        <p class="login-demo-hint">Open a portal to use <strong>multi-account tabs</strong> (demo mode, no sign-in):</p>
+        <div class="login-demo-chips">
+          <a class="category-chip" href="mobile/index.html">Mobile</a>
+          <a class="category-chip" href="school-portal/index.html">School</a>
+          <a class="category-chip" href="dost-portal/index.html">DOST</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

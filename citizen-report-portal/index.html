@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eLunsad — Citizen Report Portal</title>
+  <script src="../shared/js/env-preload.js"></script>
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/utilities.css">
+  <link rel="stylesheet" href="../shared/css/portal-desktop.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="page-shell">
+  <div class="portal-layout" id="portal-root">
+    <aside class="portal-sidebar" aria-label="Citizen report navigation">
+      <div class="portal-sidebar__brand">
+        <img src="../logo.png" alt="" width="36" height="36">
+        <span>Citizen Report</span>
+      </div>
+      <nav class="portal-sidebar__nav">
+        <button type="button" class="sidebar-nav-item sidebar-nav-item--active" data-module="report" data-module-title="Report a problem" data-module-subtitle="Non-emergency community issues" data-icon="report">Report a problem</button>
+        <button type="button" class="sidebar-nav-item" data-module="status" data-module-title="Track status" data-module-subtitle="Follow your submitted reports" data-icon="queue">Track status</button>
+      </nav>
+      <div class="p-md"><a href="../index.html" class="button-text">← Back to launcher</a></div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-header">
+        <div>
+          <button type="button" class="portal-mobile-nav-toggle" data-mobile-nav-toggle aria-label="Open menu" data-icon="menu"></button>
+          <h1 class="portal-header__title" data-module-title>Report a problem</h1>
+          <p class="portal-header__subtitle" data-module-subtitle>Non-emergency community issues</p>
+        </div>
+        <div class="portal-header__actions">
+          <div data-auth-slot></div>
+        </div>
+      </header>
+
+      <main class="portal-content portal-content--citizen">
+        <div data-module-panel="report">
+          <div class="citizen-disclaimer" role="alert">
+            <strong>Not for emergencies.</strong> This portal is for non-emergency societal problems that an authorized government user may validate and convert into a government need. For emergencies, contact your local emergency hotline.
+          </div>
+
+          <div class="information-card">
+            <h2 class="section-title">Describe the problem</h2>
+            <p class="text-body-soft mb-md">Help your LGU understand a community issue that research and government programs might address.</p>
+
+            <form data-citizen-report-form>
+              <div class="form-field">
+                <label for="report-title">Problem title</label>
+                <input type="text" id="report-title" class="text-input" placeholder="e.g. Flooding in Barangay San Roque after heavy rain" required minlength="5">
+              </div>
+              <div class="form-field">
+                <label for="report-location">Location</label>
+                <input type="text" id="report-location" class="text-input" placeholder="City, barangay, or landmark">
+              </div>
+              <div class="form-field">
+                <label for="report-description">Description</label>
+                <textarea id="report-description" class="text-input" rows="4" placeholder="Describe who is affected and what outcome you hope for" style="min-height:120px;padding-top:12px" required minlength="20"></textarea>
+              </div>
+              <button type="submit" class="button-primary" data-citizen-submit>Submit report</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="hidden" data-module-panel="status">
+          <div data-citizen-status-live>
+            <div class="alert-banner alert-banner--info">
+              <div class="alert-banner__content">Sign in to track your submitted reports.</div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="simulation-footer">eLunsad simulation — not an official government system · Not an emergency dispatch system</footer>
+    </div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,15 +1,4 @@
-node_modules/
-dist/
-build/
-.expo/
-.expo-shared/
-*.local
+# Local secrets — do not commit
+shared/js/config.js
 .env
-.env.*
 !.env.example
-api/harness/results/*.json
-!api/harness/results/.gitkeep
-.DS_Store
-*.log
-coverage/
-.turbo/

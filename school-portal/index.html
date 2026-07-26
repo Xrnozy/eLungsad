@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eLunsad — School Portal</title>
+  <script src="../shared/js/env-preload.js"></script>
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/utilities.css">
+  <link rel="stylesheet" href="../shared/css/portal-desktop.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="page-shell">
+  <div class="portal-layout portal-layout--school" id="portal-root">
+    <aside class="portal-sidebar" aria-label="School portal navigation">
+      <div class="portal-sidebar__brand">
+        <img src="../logo.png" alt="" width="36" height="36">
+        <span>School Portal</span>
+      </div>
+      <div class="portal-sidebar__context">
+        <p class="portal-sidebar__org">University of Makati</p>
+        <p class="portal-sidebar__role" data-role-label>Research Office · Institutional verification</p>
+      </div>
+      <p class="portal-sidebar__nav-label">Workflows</p>
+      <nav class="portal-sidebar__nav">
+        <button type="button" class="sidebar-nav-item sidebar-nav-item--active" data-module="dashboard" data-module-title="Dashboard" data-module-subtitle="Institutional verification overview" data-icon="dashboard">Dashboard</button>
+        <button type="button" class="sidebar-nav-item" data-module="verification" data-module-title="Verification queue" data-module-subtitle="Submissions awaiting adviser or office action" data-icon="queue">Verification queue</button>
+        <button type="button" class="sidebar-nav-item" data-module="compliance" data-module-title="Compliance checklist" data-module-subtitle="Ethics, privacy, ownership, and disclosure" data-icon="check">Compliance checklist</button>
+        <button type="button" class="sidebar-nav-item" data-module="endorsement" data-module-title="Endorse to DOST" data-module-subtitle="Ready for national evaluation pipeline" data-icon="upload">Endorse to DOST</button>
+        <button type="button" class="sidebar-nav-item" data-module="independent" data-module-title="Independent track" data-module-subtitle="Documented path without institutional endorsement" data-icon="research">Independent track</button>
+        <button type="button" class="sidebar-nav-item" data-module="escalation" data-module-title="Escalation queue" data-module-subtitle="Adviser delays, refusal, and disputes" data-icon="report">Escalation queue</button>
+      </nav>
+      <div class="p-md"><a href="../index.html" class="button-text">← Back to launcher</a></div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-header">
+        <div>
+          <button type="button" class="portal-mobile-nav-toggle" data-mobile-nav-toggle aria-label="Open menu" data-icon="menu"></button>
+          <h1 class="portal-header__title" data-module-title>Dashboard</h1>
+          <p class="portal-header__subtitle" data-module-subtitle>Institutional verification overview</p>
+        </div>
+        <div class="portal-header__actions">
+          <div class="portal-header__toolbar" data-sim-date-mount></div>
+          <div class="portal-search" aria-hidden="true"><span data-icon="search"></span> Search students, submissions…</div>
+          <div class="portal-header__user" data-auth-slot></div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- Dashboard -->
+        <div data-module-panel="dashboard">
+          <div class="portal-welcome">
+            <div>
+              <p class="portal-welcome__greeting" data-role-greeting>Good morning, Dr. Reyes</p>
+              <p class="portal-welcome__meta" data-role-welcome-meta>You have institutional verification duties for the College of Engineering. Review adviser responses before research office endorsement.</p>
+            </div>
+            <button type="button" class="button-primary" data-action="open-verification">Review next submission</button>
+          </div>
+
+          <div class="action-needed-banner--portal hidden" role="status" data-research-office-only data-dashboard-banner="office">
+            <span aria-hidden="true">⚠</span>
+            <p data-dashboard-banner-text></p>
+          </div>
+          <div class="action-needed-banner--portal hidden" role="status" data-adviser-only data-dashboard-banner="adviser">
+            <span aria-hidden="true">⚠</span>
+            <p data-dashboard-banner-text></p>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="stat-card stat-card--warning">
+              <div class="stat-card__icon" data-icon="queue"></div>
+              <p class="stat-card__label">Pending verifications</p>
+              <p class="stat-card__value" data-stat="pending-verifications">—</p>
+              <p class="stat-card__hint" data-adviser-only>Assigned to you</p>
+              <p class="stat-card__hint hidden" data-research-office-only>Adviser + office queue</p>
+            </div>
+            <div class="stat-card stat-card--info" data-research-office-only>
+              <div class="stat-card__icon" data-icon="report"></div>
+              <p class="stat-card__label">Escalations open</p>
+              <p class="stat-card__value" data-stat="escalations">—</p>
+              <p class="stat-card__hint">Awaiting research office decision</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verification (live queue — Phase 06) -->
+        <div class="hidden" data-module-panel="verification">
+          <div data-verification-live>
+            <div class="alert-banner alert-banner--info">
+              <div class="alert-banner__content">Sign in as adviser or research office to load the verification queue.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compliance -->
+        <div class="hidden" data-module-panel="compliance">
+          <div class="portal-welcome">
+            <div>
+              <p class="portal-welcome__greeting">Compliance checklist</p>
+              <p class="portal-welcome__meta">Select a submission from the compliance queue. Complete all checklist items before institutional endorsement to DOST.</p>
+            </div>
+          </div>
+          <div class="portal-workspace portal-workspace--split compliance-workspace">
+            <aside class="compliance-queue-panel" aria-label="Compliance queue">
+              <div class="compliance-queue">
+                <div class="compliance-queue__header">
+                  <h2 class="compliance-queue__title">Compliance queue</h2>
+                  <span class="status-badge status-badge--review compliance-queue__count">2 active</span>
+                </div>
+                <div class="compliance-queue__list">
+                  <button type="button" class="queue-row queue-row--selectable queue-row--selected" data-compliance-select="smart-irrigation" aria-pressed="true">
+                    <div class="compliance-queue__card-body">
+                      <div class="compliance-queue__card-top">
+                        <p class="compliance-queue__card-title">Smart Irrigation for Smallholder Farms</p>
+                        <span class="status-badge status-badge--review compliance-queue__card-badge">In progress</span>
+                      </div>
+                      <p class="compliance-queue__card-meta">Maria Santos · Agricultural Engineering</p>
+                      <div class="compliance-queue__card-footer">
+                        <div class="compliance-queue__progress" aria-hidden="true">
+                          <div class="compliance-queue__progress-fill compliance-queue__progress-fill--partial" style="width: 50%"></div>
+                        </div>
+                        <span class="compliance-queue__fraction compliance-queue__fraction--warning">2/4</span>
+                      </div>
+                    </div>
+                  </button>
+                  <button type="button" class="queue-row queue-row--selectable" data-compliance-select="water-quality" aria-pressed="false">
+                    <div class="compliance-queue__card-body">
+                      <div class="compliance-queue__card-top">
+                        <p class="compliance-queue__card-title">Low-Cost Water Quality Sensor Network</p>
+                        <span class="status-badge status-badge--success compliance-queue__card-badge">Ready</span>
+                      </div>
+                      <p class="compliance-queue__card-meta">Juan Dela Cruz · Electronics Engineering</p>
+                      <div class="compliance-queue__card-footer">
+                        <div class="compliance-queue__progress" aria-hidden="true">
+                          <div class="compliance-queue__progress-fill compliance-queue__progress-fill--complete" style="width: 100%"></div>
+                        </div>
+                        <span class="compliance-queue__fraction compliance-queue__fraction--complete">4/4</span>
+                      </div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+            <div class="compliance-detail">
+              <div data-compliance-project="smart-irrigation">
+                <div class="compliance-project-banner" aria-label="Submission under review">
+                  <div class="compliance-project-banner__main">
+                    <div class="compliance-project-banner__header">
+                      <p class="compliance-project-banner__title">Smart Irrigation for Smallholder Farms</p>
+                      <span class="status-badge status-badge--review">Compliance in progress</span>
+                    </div>
+                    <p class="compliance-project-banner__meta">Maria Santos · University of Makati</p>
+                    <p class="compliance-project-banner__field">Agricultural Engineering · Submission ID c0000000-0000-4000-8000-000000000001</p>
+                  </div>
+                  <div class="compliance-project-banner__actions">
+                    <button type="button" class="button-text" data-placeholder-action>View full submission</button>
+                  </div>
+                </div>
+                <div class="checklist-panel">
+                  <div class="checklist-panel__progress">
+                    <div class="checklist-panel__progress-header">
+                      <span class="checklist-panel__progress-label">Review progress</span>
+                      <span class="checklist-panel__progress-count"><strong>2</strong> of <strong>4</strong> complete</span>
+                    </div>
+                    <div class="checklist-progress" role="progressbar" aria-valuenow="2" aria-valuemin="0" aria-valuemax="4" aria-label="Compliance review progress">
+                      <div class="checklist-progress__fill" style="width: 50%"></div>
+                    </div>
+                  </div>
+                  <div class="checklist">
+                    <div class="checklist__item checklist__item--done">
+                      <span class="checklist__check" data-icon="check" aria-hidden="true"></span>
+                      <div class="checklist__content">
+                        <p class="checklist__label">Ethics clearance on file</p>
+                        <p class="checklist__hint">UMAK Research Ethics Board · REF-2026-0412 · approved for Central Luzon farmer field trials</p>
+                      </div>
+                      <span class="checklist__status status-badge status-badge--success">Complete</span>
+                    </div>
+                    <div class="checklist__item checklist__item--done">
+                      <span class="checklist__check" data-icon="check" aria-hidden="true"></span>
+                      <div class="checklist__content">
+                        <p class="checklist__label">Informed consent documented</p>
+                        <p class="checklist__hint">12 smallholder rice farmers · consent forms attached for Smart Irrigation pilot sites</p>
+                      </div>
+                      <span class="checklist__status status-badge status-badge--success">Complete</span>
+                    </div>
+                    <div class="checklist__item checklist__item--pending">
+                      <span class="checklist__check" aria-hidden="true"></span>
+                      <div class="checklist__content">
+                        <p class="checklist__label">IP and ownership declaration</p>
+                        <p class="checklist__hint">Pending Maria Santos revision — Juan Dela Cruz (co-inventor) not yet confirmed on declaration</p>
+                      </div>
+                      <span class="checklist__status status-badge status-badge--warning">Needs action</span>
+                    </div>
+                    <div class="checklist__item checklist__item--pending">
+                      <span class="checklist__check" aria-hidden="true"></span>
+                      <div class="checklist__content">
+                        <p class="checklist__label">Prior publication disclosure</p>
+                        <p class="checklist__hint">No prior publication declared for IoT irrigation prototype — required before DOST endorsement</p>
+                      </div>
+                      <span class="checklist__status status-badge status-badge--warning">Needs action</span>
+                    </div>
+                  </div>
+                  <div class="checklist-panel__footer">
+                    <button type="button" class="button-primary" data-placeholder-action>Save compliance review</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hidden" data-compliance-project="water-quality">
+                <div class="compliance-project-banner" aria-label="Submission under review">
+                  <div class="compliance-project-banner__main">
+                    <div class="compliance-project-banner__header">
+                      <p class="compliance-project-banner__title">Low-Cost Water Quality Sensor Network</p>
+                      <span class="status-badge status-badge--success">Compliance complete</span>
+                    </div>
+                    <p class="compliance-project-banner__meta">Juan Dela Cruz · University of Makati</p>
+                    <p class="compliance-project-banner__field">Electronics Engineering · Submission ID c0000000-0000-4000-8000-000000000002</p>
+                  </div>
+                  <div class="compliance-project-banner__actions">
+                    <button type="button" class="button-text" data-placeholder-action>View full submission</button>
+                  </div>
+                </div>
+                <div class="checklist-panel">
+                  <div class="checklist-panel__progress">
+                    <div class="checklist-panel__progress-header">
+                      <span class="checklist-panel__progress-label">Review progress</span>
+                      <span class="checklist-panel__progress-count"><strong>4</strong> of <strong>4</strong> complete</span>
+                    </div>
+                    <div class="checklist-progress" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="4" aria-label="Compliance review progress">
+                      <div class="checklist-progress__fill" style="width: 100%"></div>
+                    </div>
+                  </div>
+                  <div class="checklist">
+                    <div class="checklist__item checklist__item--done">
+                      <span class="checklist__check" data-icon="check" aria-hidden="true"></span>
+                      <div class="checklist__content">
+                        <p class="checklist__label">Ethics clearance on file</p>
+                        <p class="checklist__hint">UMAK Research Ethics Board · REF-2026-0287 · approved for barangay water monitoring pilot</p>
+                      </div>
+                      <span class="checklist__status status-badge status-badge--success">Complete</span>
+                    </div>
+                    <div class="checklist__item checklist__item--done">
+                      <span class="checklist__check" data-icon="check" aria-hidden="true"></span>
+                      <div class="checklist__content">
+                        <p class="checklist__label">Informed consent documented</p>
+                        <p class="checklist__hint">3 barangay councils and 24 household participants · consent on file for LoRa sensor deployment</p>
+                      </div>
+                      <span class="checklist__status status-badge status-badge--success">Complete</span>
+                    </div>
+                    <div class="checklist__item checklist__item--done">
+                      <span class="checklist__check" data-icon="check" aria-hidden="true"></span>
+                      <div class="checklist__content">
+                        <p class="checklist__label">IP and ownership declaration</p>
+                        <p class="checklist__hint">Single inventor Juan Dela Cruz · university IP assignment signed · no co-inventor disputes</p>
+                      </div>
+                      <span class="checklist__status status-badge status-badge--success">Complete</span>
+                    </div>
+                    <div class="checklist__item checklist__item--done">
+                      <span class="checklist__check" data-icon="check" aria-hidden="true"></span>
+                      <div class="checklist__content">
+                        <p class="checklist__label">Prior publication disclosure</p>
+                        <p class="checklist__hint">IECEP 2026 conference poster declared · no overlapping journal submission</p>
+                      </div>
+                      <span class="checklist__status status-badge status-badge--success">Complete</span>
+                    </div>
+                  </div>
+                  <div class="checklist-panel__footer">
+                    <button type="button" class="button-primary" data-action="open-endorsement" data-research-office-only>Endorse to DOST</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Endorsement (live queue — research office) -->
+        <div class="hidden" data-module-panel="endorsement" data-research-office-only>
+          <div data-endorsement-live>
+            <div class="alert-banner alert-banner--info">
+              <div class="alert-banner__content">Sign in as research office to endorse compliance-reviewed submissions to DOST.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Independent -->
+        <div class="hidden" data-module-panel="independent">
+          <div class="form-help-card mb-lg">Independent track allows documented research to continue without institutional endorsement when policy permits. Escalation and dispute paths remain available.</div>
+          <div class="information-card">
+            <h2 class="section-title">Open independent review</h2>
+            <p class="text-body-soft">No active independent-track cases. Students may request this path when institutional endorsement is unavailable or disputed.</p>
+          </div>
+        </div>
+
+        <!-- Escalation (live queue when signed in) -->
+        <div class="hidden" data-module-panel="escalation">
+          <div data-escalation-live>
+            <div class="alert-banner alert-banner--info">
+              <div class="alert-banner__content">Sign in as research office to load the live escalation queue. Use the date simulator to test deadlines.</div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="simulation-footer">eLunsad simulation — not an official government system</footer>
+    </div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

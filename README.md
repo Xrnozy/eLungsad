@@ -1,81 +1,256 @@
-# e-Innovation — Phase-Driven Specification Set
+# eLunsad
 
-This folder divides e-Innovation into independently implementable phases. Each phase has its own scope, acceptance criteria, API mapping, tests, and stop conditions. A phase is complete only when its exit gate passes.
+Web-based simulation of a government research-to-impact platform. Students submit research, institutions verify, DOST evaluates, government runs pilots, and private companies enter facilitated commercialization discussions.
 
-## Product in one sentence
+**Current phase:** 12 — Testing, demo, and deployment (complete)
 
-e-Innovation is an eGovPH-connected platform where verified student researchers register and timestamp their work, obtain co-author consent, receive school endorsement, and allow DOST and LGUs/barangays to match suitable research with real public problems from eReport.
+## Quick start
 
-## Clients
+### `npm run dev` (recommended)
 
-| Client | Users | Form |
-|---|---|---|
-| Student app | Student authors and co-authors | True native iOS/Android app |
-| Institutional portal | School/OSD, DOST, LGU/barangay reviewers | Responsive web app |
-| Serverless API | Both clients | Stateless functions holding API secrets and validating requests |
+1. Copy `.env.example` to `.env` and set `SUPABASE_URL` and `SUPABASE_ANON_KEY` (anon key only).
+2. Start the dev server:
 
-The student app is not a responsive website and is not merely a page inside a WebView. A system browser or secure in-app browser may be opened only for an eGov-hosted authentication or liveness flow when the provider supplies no native SDK.
+```bash
+npm run dev
+```
 
-## Minimal architecture
+Then open the URL shown (usually `http://localhost:3000`) and use the portal launcher.
 
-- One native mobile codebase (recommended: React Native with Expo development builds; do not use Expo Go if native authentication callbacks are required).
-- One web portal codebase (recommended: React/Vite).
-- One shared TypeScript package for schemas, status rules, and API contracts.
-- One serverless functions project for secrets, token exchange, eGov API calls, authorization checks, and hash anchoring.
-- No continuously running application server.
-- No self-managed database, queue, cache, or blockchain node.
-- eGovPH SSO, NationalID eVerify, Face Liveness, eGovAI, eGovChain, eMessage, and eReport are the only external platform services in scope.
+Credentials stay in `.env` only — the dev server serves them at `/shared/js/runtime-env.js` at request time and never writes them to disk.
 
-## Critical feasibility gate
+With `.env` configured, portals enforce Supabase auth: unauthenticated visitors are redirected to `login.html`. Sign in using the demo accounts in [supabase/credentials.md](supabase/credentials.md).
 
-The supplied documentation includes usable interfaces for eGovPH SSO, NationalID eVerify, Face Liveness, eMessage, eGovAI, and eReport. It does **not** include an eGovChain endpoint, contract address, transaction schema, read/query method, or signing model.
+Each portal keeps its own login session on the same origin (e.g. you can be signed in as a student in `/mobile/` and as DOST staff in `/dost-portal/` at the same time). Sessions are stored under separate `localStorage` keys per portal path.
 
-The complete product needs shared, durable records for submissions, co-author invitations, signatures, endorsements, negotiations, and status history. None of the documented APIs except the proposed eGovChain integration can serve that purpose. Browser/mobile memory and serverless process memory are not durable and must not be presented as persistence.
+### Pre-demo validation
 
-Therefore:
+```bash
+npm run smoke
+```
 
-1. Phases 0–2 can be developed against real documented APIs, with research drafts kept locally on the student's device.
-2. Phase 3 and later require a confirmed eGovChain record-write and record-query interface, or an explicit relaxation of the “eGov APIs only/no database” constraint.
-3. Fixtures may be used for a hackathon demonstration, but every fixture-backed screen must be labelled demo data and the phase remains conditionally complete.
+Runs all logic self-checks (Phases 06–11), verifies portal entry points, and confirms migrations 001–018 exist.
 
-## Phase order
+### `npx serve .` (static demo only)
 
-| Phase | Spec | Outcome |
-|---:|---|---|
-| 0 | [00-foundation-and-api-proof.md](00-foundation-and-api-proof.md) | Prove credentials, callbacks, native feasibility, and eGovChain capability |
-| 1 | [01-native-mobile-identity.md](01-native-mobile-identity.md) | Verified student identity in the native app |
-| 2 | [02-research-draft-and-ai-assist.md](02-research-draft-and-ai-assist.md) | Local research draft, PDF validation, and assistive AI metadata |
-| 3 | [03-coauthor-consent-and-signing.md](03-coauthor-consent-and-signing.md) | Verified multi-author consent and immutable final package |
-| 4 | [04-egovchain-integrity-anchor.md](04-egovchain-integrity-anchor.md) | Privacy-safe authorship timestamp and verification receipt |
-| 5 | [05-school-osd-review.md](05-school-osd-review.md) | School/OSD review and endorsement in the web portal |
-| 6 | [06-ereport-problem-matching.md](06-ereport-problem-matching.md) | DOST/LGU matching of endorsed projects to eReport cases |
-| 7 | [07-outreach-and-prototype-evaluation.md](07-outreach-and-prototype-evaluation.md) | Consent-based outreach and prototype/scalability evaluation |
-| 8 | [08-public-gallery-and-pilot-handoff.md](08-public-gallery-and-pilot-handoff.md) | Public gallery and documented implementation handoff |
+```bash
+npx serve .
+```
 
-## Global rules
+Use this for a quick static preview with **no auth and no login** — Supabase credentials are not loaded, so all portals open in demo mode without redirects.
 
-- Never call the feature a patent or promise patent protection. Use authorship, attribution, consent, integrity receipt, and timestamp evidence.
-- Never put a PDF, biometric, National ID number, access token, phone number, email, or private review on-chain.
-- Never persist raw liveness photos. Keep only a provider reference, result, score where permitted, and verification time for the minimum required retention period.
-- Derive age from the authoritative SSO birth date where available; do not trust a manually declared age.
-- A minor's flow must be reviewed by DICT/DOST privacy and legal officers. Guardian consent alone is not automatically sufficient for every biometric-processing context.
-- AI output is advisory. It may suggest tags, summaries, and rankings, but cannot decide plagiarism, ownership, endorsement, funding, or deployment.
-- Least privilege applies to every portal role. A school sees only submissions affiliated with it; a barangay/LGU sees authorized cases and projects; DOST sees records required for evaluation.
-- Funding approval and disbursement are out of scope. No screen may imply that funds were approved or transferred.
-- All provider-specific code sits behind adapters so undocumented or changing eGov interfaces do not leak into product logic.
+Alternatively, open `index.html` directly in a browser. ES modules work best with a local server.
 
-## Shared status model
+---
 
-`LOCAL_DRAFT → IDENTITY_VERIFIED → CONSENT_PENDING → FULLY_SIGNED → ANCHOR_PENDING → ANCHORED → SCHOOL_REVIEW → ENDORSED | RETURNED | REJECTED → MATCH_CANDIDATE → OUTREACH_PENDING → PROTOTYPE_REVIEW → PILOT_APPROVED → IMPLEMENTED → PUBLISHED`
+## Demo walkthrough
 
-Every transition must record actor reference, role, timestamp, previous status, new status, and reason/reference without storing unnecessary personal data.
+Full presentation script: [docs/demo-walkthrough.md](docs/demo-walkthrough.md)
 
-## Definition of done for every phase
+System flow (actors, status transitions, portals): [docs/system-flow.md](docs/system-flow.md)
 
-- All acceptance criteria pass on the intended client, not only in an API client.
-- Secrets exist only in serverless environment configuration.
-- Failure, cancellation, expiry, retry, and duplicate-request paths are tested.
-- Logs redact tokens, identity data, biometric URLs, PDFs, and message contents.
-- Accessibility and mobile/web responsive behavior applicable to the phase are checked.
-- The phase file's exit gate is satisfied; otherwise the phase is reported as blocked or conditionally complete.
+Detailed user flow (every step, field, button & validation gate): [docs/detailed-user-flow.md](docs/detailed-user-flow.md)
 
+Multi-pane demo: [showcase.html](showcase.html) — sign in as different accounts per pane.
+
+**Password (all accounts):** `Demo@eLunsad2026`
+
+| Display name | Email | Portal |
+|--------------|-------|--------|
+| Maria Santos | `maria.santos@student.umak.edu.ph` | Mobile |
+| Dr. Ana Reyes | `ana.reyes@umak.edu.ph` | School (adviser) |
+| UMAK Research Office | `research.office@umak.edu.ph` | School |
+| Dr. Mendoza | `evaluator@dost.gov.ph` | DOST |
+| LGU Makati Planner | `planner@lgu-makati.gov.ph` | Government |
+| AgriTech Demo Corp | `partner@agritech-demo.ph` | Private company |
+| Community Reporter | `citizen@example.ph` | Citizen report |
+
+Full list with UUIDs: [supabase/credentials.md](supabase/credentials.md)
+
+---
+
+## Deployment
+
+See [docs/deployment.md](docs/deployment.md) for Supabase setup, `npm run dev`, static hosting, and troubleshooting.
+
+```bash
+supabase db push
+supabase db query --linked -f supabase/seed.sql
+supabase db query --linked -f supabase/fix-auth-users.sql
+npm run dev
+```
+
+---
+
+## Phase guide
+
+| Phase | Focus | Key doc |
+|------:|-------|---------|
+| 03 | Supabase schema, RLS, seed | [test-cases-phase-03.md](docs/test-cases-phase-03.md) |
+| 04 | Auth and role routing | [test-cases-phase-04.md](docs/test-cases-phase-04.md) |
+| 05 | Student mobile submission | [test-cases-phase-05.md](docs/test-cases-phase-05.md) |
+| 06 | School verification | [test-cases-phase-06.md](docs/test-cases-phase-06.md) |
+| 07 | DOST evaluation & matching | [test-cases-phase-07.md](docs/test-cases-phase-07.md) |
+| 08 | Citizen reports & gov needs | [test-cases-phase-08.md](docs/test-cases-phase-08.md) |
+| 09 | Pilot & adoption | [test-cases-phase-09.md](docs/test-cases-phase-09.md) |
+| 10 | Commercialization | [test-cases-phase-10.md](docs/test-cases-phase-10.md) |
+| 11 | Cross-portal operations | [test-cases-phase-11.md](docs/test-cases-phase-11.md) |
+| 12 | Testing, demo, deploy | [demo-walkthrough.md](docs/demo-walkthrough.md) |
+
+### Phase 05 — Student submission
+
+1. Open [mobile/](mobile/) (with or without sign-in).
+2. Tap **Submit research** and complete the six-step wizard.
+3. Migration: `004_phase05_student_writes.sql` (included in `db push`).
+
+### Phase 06 — School verification
+
+1. Sign in as `ana.reyes@umak.edu.ph` or `research.office@umak.edu.ph` in the **School** tab.
+2. Open **Verification queue** — affirm or return student submissions.
+3. Migration: `010_phase06_school_verification.sql`.
+
+### Phase 07 — DOST evaluation
+
+1. Research office: **Endorse to DOST** on verified submission.
+2. DOST: `evaluator@dost.gov.ph` — screening, technical review, matching.
+3. Migration: `012_phase07_dost_evaluation.sql`.
+
+### Phase 08 — Citizen & government needs
+
+1. Citizen: `citizen@example.ph` — submit report.
+2. Government: `planner@lgu-makati.gov.ph` — validate, convert to need, express interest on matches.
+3. Migration: `015_phase08_citizen_government.sql`.
+
+### Phase 09 — Pilot & adoption
+
+1. Government: create pilot from matched research → approve → milestones → adoption.
+2. Student mobile: **Opportunities** tab shows match and pilot status.
+3. Migration: `016_phase09_pilot_adoption.sql`.
+
+### Phase 10 — Commercialization
+
+1. Company: `partner@agritech-demo.ph` — discovery, NDA, expression of interest.
+2. DOST: rights verification and agreement in **Shortlist research**.
+3. Migration: `017_phase10_commercialization.sql`.
+
+### Phase 11 — Cross-portal operations
+
+1. Any web portal (school, DOST, government, company): header search, notifications bell, dashboard operations panel.
+2. Migration: `018_phase11_cross_portal_operations.sql`.
+
+### Phase 12 — Testing & handoff
+
+1. `npm run smoke` — all self-checks pass.
+2. Follow [docs/demo-walkthrough.md](docs/demo-walkthrough.md) for presentation.
+3. Checklist: [docs/test-cases-phase-12.md](docs/test-cases-phase-12.md).
+
+---
+
+## Migrations (001–018)
+
+| # | File | Phase |
+|---|------|-------|
+| 1 | `001_initial_schema.sql` | 03 |
+| 2 | `002_rls_policies.sql` | 03 |
+| 3 | `003_storage_buckets.sql` | 03 |
+| 4 | `004_phase05_student_writes.sql` | 05 |
+| 5 | `005_fix_student_submission_rls.sql` | 05 |
+| 6 | `006_create_research_draft_rpc.sql` | 05 |
+| 7 | `007_co_author_invite_notify.sql` | 05 |
+| 8 | `008_co_authors_metadata.sql` | 05 |
+| 9 | `009_co_author_read_submitter_profile.sql` | 05 |
+| 10 | `010_phase06_school_verification.sql` | 06 |
+| 11 | `011_school_review_deadlines.sql` | 06 |
+| 12 | `012_phase07_dost_evaluation.sql` | 07 |
+| 13 | `013_dost_queue_submission_view.sql` | 07 |
+| 14 | `014_fix_school_endorse_rls.sql` | 07 |
+| 15 | `015_phase08_citizen_government.sql` | 08 |
+| 16 | `016_phase09_pilot_adoption.sql` | 09 |
+| 17 | `017_phase10_commercialization.sql` | 10 |
+| 18 | `018_phase11_cross_portal_operations.sql` | 11 |
+
+Full schema reference: [docs/database.md](docs/database.md)
+
+Apply all: `supabase db push`
+
+---
+
+## Project structure
+
+```text
+elunsad/
+├── index.html                 # Demo portal launcher
+├── login.html                 # Sign in (Phase 04)
+├── showcase.html              # Multi-account demo panes
+├── mobile/                    # Student mobile simulation (360–430px)
+├── school-portal/             # Adviser & research office
+├── dost-portal/               # DOST evaluation
+├── government-portal/         # LGU / agency adopters
+├── private-company-portal/    # Commercialization
+├── citizen-report-portal/     # Non-emergency problem intake
+├── shared/
+│   ├── css/                   # Design tokens & components
+│   ├── js/                    # UI helpers, Supabase client, services
+│   └── assets/                # Logo, icons
+├── scripts/
+│   ├── dev-server.mjs         # npm run dev
+│   └── run-smoke-checks.mjs   # npm run smoke
+├── supabase/
+│   ├── migrations/            # Ordered SQL schema + RLS + storage
+│   ├── seed.sql               # Demo data
+│   └── credentials.md         # Demo accounts
+├── spec/                      # Project specification
+└── docs/                      # Database, permissions, test cases, deployment
+```
+
+## Design system
+
+Visual design follows [spec/design.md](spec/design.md). Icons use [Lucide](https://lucide.dev) (ISC License) as inline SVG.
+
+- Primary blue `#2463e8`, white canvas, pale-blue service tiles
+- Poppins headings, Inter forms
+- eGovPH-inspired citizen-friendly government-service aesthetic
+
+## Testing
+
+```bash
+npm run test    # same as npm run smoke
+```
+
+| Phase | Checklist |
+|-------|-----------|
+| 02 | [docs/test-cases.md](docs/test-cases.md) |
+| 03 | [docs/test-cases-phase-03.md](docs/test-cases-phase-03.md) |
+| 04 | [docs/test-cases-phase-04.md](docs/test-cases-phase-04.md) |
+| 05 | [docs/test-cases-phase-05.md](docs/test-cases-phase-05.md) |
+| 06 | [docs/test-cases-phase-06.md](docs/test-cases-phase-06.md) |
+| 07 | [docs/test-cases-phase-07.md](docs/test-cases-phase-07.md) |
+| 08 | [docs/test-cases-phase-08.md](docs/test-cases-phase-08.md) |
+| 09 | [docs/test-cases-phase-09.md](docs/test-cases-phase-09.md) |
+| 10 | [docs/test-cases-phase-10.md](docs/test-cases-phase-10.md) |
+| 11 | [docs/test-cases-phase-11.md](docs/test-cases-phase-11.md) |
+| 12 | [docs/test-cases-phase-12.md](docs/test-cases-phase-12.md) |
+
+## Specification
+
+- [spec/spec.md](spec/spec.md) — project scope and stack
+- [spec/features.md](spec/features.md) — feature inventory
+- [spec/phasing.md](spec/phasing.md) — development phases
+- [spec/phases/phase-12-testing-demo-and-deployment.md](spec/phases/phase-12-testing-demo-and-deployment.md) — Phase 12 record
+
+## Documentation
+
+- [docs/database.md](docs/database.md) — schema and migrations
+- [docs/permissions.md](docs/permissions.md) — role × resource matrix
+- [docs/deployment.md](docs/deployment.md) — deploy guide
+- [docs/demo-walkthrough.md](docs/demo-walkthrough.md) — full demo script
+
+## Important
+
+This is a **simulation**, not an official eGovPH, DOST, or government system. Never commit the Supabase **service-role** key or `.env`.
+
+## Tech stack
+
+- Frontend: vanilla HTML, CSS, JavaScript (ES modules)
+- Backend: Supabase (Auth, PostgreSQL, Storage, RLS)
+- Supabase JS: loaded via [esm.sh](https://esm.sh) CDN (no npm install required)
