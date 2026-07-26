@@ -1,1 +1,183 @@
-/* Citizen portal — single-column emphasis */
+/* Citizen portal — focused, single-column experience */
+
+.portal-content--citizen {
+  padding-bottom: calc(var(--space-xxl) + 64px);
+  scrollbar-width: none;
+}
+
+.portal-content--citizen::-webkit-scrollbar {
+  display: none;
+}
+
+.portal-content--citizen .information-card {
+  border-radius: var(--rounded-xl);
+  border-color: rgba(22, 55, 122, 0.09);
+  box-shadow: 0 10px 28px rgba(22, 55, 122, 0.07);
+}
+
+.portal-content--citizen [data-citizen-report-form] {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.portal-content--citizen [data-citizen-report-form] .text-input {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.portal-content--citizen [data-citizen-report-form] .text-input:hover {
+  border-color: var(--color-hairline-blue);
+}
+
+.portal-content--citizen [data-citizen-submit] {
+  justify-self: start;
+  min-width: 180px;
+  margin-top: var(--space-xs);
+}
+
+.citizen-reports-panel {
+  overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-xl);
+  background: var(--color-canvas);
+  box-shadow: 0 10px 28px rgba(22, 55, 122, 0.07);
+}
+
+.citizen-reports-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid var(--color-divider);
+  background: linear-gradient(135deg, var(--color-surface-soft-blue), var(--color-canvas) 72%);
+}
+
+.citizen-reports-panel__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-heading-sm);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.citizen-reports-panel__subtitle {
+  margin: 3px 0 0;
+  color: var(--color-body-soft);
+  font-size: var(--text-caption);
+}
+
+.citizen-reports-panel__count {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: var(--rounded-full);
+  color: var(--color-brand-blue);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline-blue);
+  font-size: var(--text-caption);
+  font-weight: 700;
+}
+
+.citizen-reports-list {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-surface-soft-gray);
+}
+
+.citizen-report-status-card {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-lg);
+  background: var(--color-canvas);
+  box-shadow: 0 2px 8px rgba(22, 55, 122, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.citizen-report-status-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--color-brand-blue);
+}
+
+.citizen-report-status-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-hairline-blue);
+  box-shadow: var(--shadow-soft-card);
+}
+
+.citizen-report-status-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.citizen-report-status-card__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-body-md);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.citizen-report-status {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: var(--rounded-full);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.citizen-report-status--submitted { color: var(--color-brand-blue); background: var(--color-surface-soft-blue); }
+.citizen-report-status--review { color: #765d00; background: var(--color-warning-soft); }
+.citizen-report-status--validated,
+.citizen-report-status--converted { color: var(--color-success); background: var(--color-success-soft); }
+.citizen-report-status--rejected { color: var(--color-danger); background: var(--color-danger-soft); }
+
+.citizen-report-status-card .verification-queue-item__meta {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-body-soft);
+  font-size: var(--text-caption);
+  line-height: 1.45;
+}
+
+.citizen-report-status-card__description {
+  margin: var(--space-md) 0 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-divider);
+  color: var(--color-body-soft);
+  font-size: var(--text-body-sm);
+  line-height: 1.55;
+}
+
+.citizen-report-status-card__outcome {
+  margin: var(--space-md) 0 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-md);
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+@media (max-width: 560px) {
+  .citizen-reports-panel__header,
+  .citizen-report-status-card__top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .portal-content--citizen [data-citizen-submit] {
+    width: 100%;
+  }
+}

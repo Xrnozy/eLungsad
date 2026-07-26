@@ -36,6 +36,61 @@ function visibilityBadge(visibility) {
   return `<span class="status-badge status-badge--success">Public summary</span>`;
 }
 
+function initInterestTypeSelect(root) {
+  const select = root.querySelector("[data-modern-select]");
+  const trigger = select?.querySelector("[data-modern-select-trigger]");
+  const menu = select?.querySelector("[data-modern-select-menu]");
+  const input = root.querySelector("#eoi-type");
+  const value = select?.querySelector("[data-modern-select-value]");
+  if (!select || !trigger || !menu || !input || !value || select.dataset.initialized) return;
+  select.dataset.initialized = "true";
+
+  const options = [...select.querySelectorAll("[data-modern-select-option]")];
+  const close = () => {
+    select.classList.remove("modern-select--open");
+    trigger.setAttribute("aria-expanded", "false");
+  };
+  const open = () => {
+    select.classList.add("modern-select--open");
+    trigger.setAttribute("aria-expanded", "true");
+  };
+  const choose = (option) => {
+    input.value = option.dataset.modernSelectOption;
+    value.textContent = option.textContent.trim();
+    options.forEach((item) => {
+      const selected = item === option;
+      item.classList.toggle("modern-select__option--selected", selected);
+      item.setAttribute("aria-selected", String(selected));
+    });
+    close();
+    trigger.focus();
+  };
+
+  trigger.addEventListener("click", () => {
+    if (select.classList.contains("modern-select--open")) close();
+    else open();
+  });
+  options.forEach((option) => option.addEventListener("click", () => choose(option)));
+  select.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      close();
+      trigger.focus();
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      open();
+      const current = Math.max(0, options.findIndex((option) => option.getAttribute("aria-selected") === "true"));
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      options[(current + step + options.length) % options.length].focus();
+    } else if (event.key === "Enter" && event.target.matches("[data-modern-select-option]")) {
+      event.preventDefault();
+      choose(event.target);
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!select.contains(event.target)) close();
+  });
+}
+
 /**
  * @param {HTMLElement} root
  */
@@ -248,6 +303,7 @@ export async function refreshAllCompanyModules(root) {
  * @param {{ demo: boolean }} guard
  */
 export async function initCommercializationWorkflow(root, guard) {
+  initInterestTypeSelect(root);
   if (guard.demo || !(await canUseLiveCommercialization())) return;
 
   root.addEventListener("click", (e) => handleClick(e, root));

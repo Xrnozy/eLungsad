@@ -141,13 +141,20 @@
           <div class="information-card">
             <h2 class="section-title">Submit expression of interest</h2>
             <div class="form-field">
-              <label for="eoi-type">Interest type</label>
-              <select id="eoi-type" class="select-input">
-                <option value="licensing">Licensing</option>
-                <option value="sponsorship">Sponsorship / pilot support</option>
-                <option value="investment">Investment (no automatic ownership transfer)</option>
-                <option value="acquisition">Acquisition discussion (facilitated)</option>
-              </select>
+              <label id="eoi-type-label">Interest type</label>
+              <input type="hidden" id="eoi-type" value="licensing">
+              <div class="modern-select" data-modern-select>
+                <button type="button" class="modern-select__trigger" data-modern-select-trigger aria-labelledby="eoi-type-label eoi-type-value" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="modern-select__value" id="eoi-type-value" data-modern-select-value>Licensing</span>
+                  <span class="modern-select__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="modern-select__menu" data-modern-select-menu role="listbox" aria-labelledby="eoi-type-label" tabindex="-1">
+                  <button type="button" class="modern-select__option modern-select__option--selected" role="option" aria-selected="true" data-modern-select-option="licensing">Licensing</button>
+                  <button type="button" class="modern-select__option" role="option" aria-selected="false" data-modern-select-option="sponsorship">Sponsorship / pilot support</button>
+                  <button type="button" class="modern-select__option" role="option" aria-selected="false" data-modern-select-option="investment">Investment <span>(no automatic ownership transfer)</span></button>
+                  <button type="button" class="modern-select__option" role="option" aria-selected="false" data-modern-select-option="acquisition">Acquisition discussion <span>(facilitated)</span></button>
+                </div>
+              </div>
             </div>
             <div data-interest-live class="mt-lg">
               <p class="text-body-soft">Cases ready for expression of interest appear here after NDA approval.</p>

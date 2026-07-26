@@ -26,7 +26,9 @@ import {
   markNotificationRead,
 } from "./operations-service.js";
 
-/** @type {WeakMap<HTMLElement, { filter: string, portal: string, role: string }>} */
+const PAGE_SIZE = 5;
+
+/** @type {WeakMap<HTMLElement, { filter: string, portal: string, role: string, activityPage: number, deadlinesPage: number }>} */
 const opsState = new WeakMap();
 
 function escapeHtml(text) {
@@ -59,6 +61,31 @@ function activityIconName(entityType) {
 function deadlineIconName(tone) {
   if (tone === "overdue" || tone === "urgent") return "alertTriangle";
   return "queue";
+}
+
+function paginationHtml(kind, page, totalPages, totalItems) {
+  if (totalPages <= 1) return "";
+  const pages = [];
+  for (let value = 1; value <= totalPages; value += 1) {
+    if (totalPages <= 5 || value === 1 || value === totalPages || Math.abs(value - page) <= 1) {
+      pages.push(`<button type="button" class="portal-pagination__page${value === page ? " portal-pagination__page--active" : ""}" data-ops-page-kind="${kind}" data-ops-page="${value}" aria-label="Go to page ${value}" ${value === page ? 'aria-current="page"' : ""}>${value}</button>`);
+    } else if (pages[pages.length - 1] !== '<span class="portal-pagination__ellipsis">&hellip;</span>') {
+      pages.push('<span class="portal-pagination__ellipsis">&hellip;</span>');
+    }
+  }
+  return `
+    <nav class="portal-pagination" aria-label="${kind === "activity" ? "Activity" : "Deadline"} pages">
+      <span class="portal-pagination__summary">${totalItems} items</span>
+      <div class="portal-pagination__controls">
+        <button type="button" class="portal-pagination__arrow" data-ops-page-kind="${kind}" data-ops-page="${page - 1}" aria-label="Previous page" ${page === 1 ? "disabled" : ""}>&lsaquo;</button>
+        <div class="portal-pagination__numbers">${pages.join("")}</div>
+        <button type="button" class="portal-pagination__arrow" data-ops-page-kind="${kind}" data-ops-page="${page + 1}" aria-label="Next page" ${page === totalPages ? "disabled" : ""}>&rsaquo;</button>
+      </div>
+      <label class="portal-pagination__jump">Page
+        <input type="number" min="1" max="${totalPages}" value="${page}" data-ops-page-input="${kind}" aria-label="Type ${kind} page number">
+        <span>of ${totalPages}</span>
+      </label>
+    </nav>`;
 }
 
 /**
@@ -260,7 +287,13 @@ async function refreshDeadlinesList(root, portal, role) {
     return;
   }
 
-  list.innerHTML = deadlines
+  const state = opsState.get(root) ?? { filter: "all", portal, role, activityPage: 1, deadlinesPage: 1 };
+  const totalPages = Math.ceil(deadlines.length / PAGE_SIZE);
+  state.deadlinesPage = Math.min(Math.max(1, state.deadlinesPage), totalPages);
+  opsState.set(root, state);
+  const visibleDeadlines = deadlines.slice((state.deadlinesPage - 1) * PAGE_SIZE, state.deadlinesPage * PAGE_SIZE);
+
+  list.innerHTML = visibleDeadlines
     .map((d) => {
       const tone = deadlineTone(d.days_remaining);
       return `
@@ -274,7 +307,7 @@ async function refreshDeadlinesList(root, portal, role) {
       </article>
     `;
     })
-    .join("");
+    .join("") + paginationHtml("deadlines", state.deadlinesPage, totalPages, deadlines.length);
   applyIcons(list);
 }
 
@@ -287,7 +320,7 @@ async function refreshActivityList(root, portal, role) {
   const list = root.querySelector("[data-ops-activity-list]");
   if (!list) return;
 
-  const state = opsState.get(root) ?? { filter: "all", portal, role };
+  const state = opsState.get(root) ?? { filter: "all", portal, role, activityPage: 1, deadlinesPage: 1 };
   const rows = await listRecentActivity(portal, { limit: 30 });
   const filtered = filterActivityRows(rows, /** @type {import("./operations-logic.js").ActivityFilter} */ (state.filter));
 
@@ -296,8 +329,12 @@ async function refreshActivityList(root, portal, role) {
     return;
   }
 
-  list.innerHTML = filtered
-    .slice(0, 15)
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  state.activityPage = Math.min(Math.max(1, state.activityPage), totalPages);
+  opsState.set(root, state);
+  const visibleRows = filtered.slice((state.activityPage - 1) * PAGE_SIZE, state.activityPage * PAGE_SIZE);
+
+  list.innerHTML = visibleRows
     .map(
       (row) => `
     <article class="portal-ops-activity">
@@ -316,7 +353,7 @@ async function refreshActivityList(root, portal, role) {
     </article>
   `
     )
-    .join("");
+    .join("") + paginationHtml("activity", state.activityPage, totalPages, filtered.length);
   applyIcons(list);
 }
 
@@ -435,7 +472,7 @@ export function initPortalOperations(root, guard, options) {
   const portal = options.portal;
   const role = guard.session?.role ?? "";
 
-  opsState.set(root, { filter: "all", portal, role });
+  opsState.set(root, { filter: "all", portal, role, activityPage: 1, deadlinesPage: 1 });
 
   const dashboard = root.querySelector('[data-module-panel="dashboard"]');
   ensureDashboardOpsPanel(dashboard);
@@ -489,14 +526,49 @@ export function initPortalOperations(root, guard, options) {
   root.querySelectorAll("[data-ops-activity-filter]").forEach((chip) => {
     chip.addEventListener("click", () => {
       const filter = chip.getAttribute("data-ops-activity-filter") ?? "all";
-      const state = opsState.get(root) ?? { filter: "all", portal, role };
+      const state = opsState.get(root) ?? { filter: "all", portal, role, activityPage: 1, deadlinesPage: 1 };
       state.filter = filter;
+      state.activityPage = 1;
       opsState.set(root, state);
       chip.parentElement?.querySelectorAll("[data-ops-activity-filter]").forEach((c) => {
         c.classList.toggle("portal-ops-tabs__item--active", c === chip);
       });
       void refreshActivityList(root, portal, role);
     });
+  });
+
+  root.addEventListener("click", (event) => {
+    const pageButton = event.target.closest("[data-ops-page-kind][data-ops-page]");
+    if (!pageButton || pageButton.disabled) return;
+    const kind = pageButton.dataset.opsPageKind;
+    const nextPage = Number(pageButton.dataset.opsPage);
+    const state = opsState.get(root);
+    if (!state || !Number.isInteger(nextPage) || nextPage < 1) return;
+    if (kind === "activity") {
+      state.activityPage = nextPage;
+      void refreshActivityList(root, portal, role);
+    } else if (kind === "deadlines") {
+      state.deadlinesPage = nextPage;
+      void refreshDeadlinesList(root, portal, role);
+    }
+  });
+
+  root.addEventListener("keydown", (event) => {
+    const input = event.target.closest("[data-ops-page-input]");
+    if (!input || event.key !== "Enter") return;
+    event.preventDefault();
+    const max = Number(input.max);
+    const requested = Math.min(Math.max(1, Number(input.value) || 1), max);
+    const state = opsState.get(root);
+    if (!state) return;
+    input.value = String(requested);
+    if (input.dataset.opsPageInput === "activity") {
+      state.activityPage = requested;
+      void refreshActivityList(root, portal, role);
+    } else {
+      state.deadlinesPage = requested;
+      void refreshDeadlinesList(root, portal, role);
+    }
   });
 
   if (guard.session) {

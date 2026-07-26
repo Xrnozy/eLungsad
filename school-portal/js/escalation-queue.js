@@ -21,17 +21,40 @@ import { toDateOnlyIso, getNow } from "../../shared/js/sim-clock.js";
 import { showToast } from "../../shared/js/ui.js";
 import { applyIcons } from "../../shared/js/icons.js";
 
+const PAGE_SIZE = 5;
+
 /** @type {string | null} */
 let selectedQueueId = null;
 /** @type {string | null} */
 let selectedSubmissionId = null;
 /** @type {boolean} */
 let busy = false;
+let currentPage = 1;
 
 function escapeHtml(text) {
   const div = document.createElement("div");
   div.textContent = text ?? "";
   return div.innerHTML;
+}
+
+function paginationHtml(page, totalPages, totalItems) {
+  if (totalPages <= 1) return "";
+  const pages = Array.from({ length: totalPages }, (_, index) => index + 1)
+    .map((value) => `<button type="button" class="portal-pagination__page${value === page ? " portal-pagination__page--active" : ""}" data-escalation-page="${value}" aria-label="Go to escalation page ${value}" ${value === page ? 'aria-current="page"' : ""}>${value}</button>`)
+    .join("");
+  return `
+    <nav class="portal-pagination" aria-label="Escalation queue pages">
+      <span class="portal-pagination__summary">${totalItems} submissions</span>
+      <div class="portal-pagination__controls">
+        <button type="button" class="portal-pagination__arrow" data-escalation-page="${page - 1}" aria-label="Previous page" ${page === 1 ? "disabled" : ""}>&lsaquo;</button>
+        <div class="portal-pagination__numbers">${pages}</div>
+        <button type="button" class="portal-pagination__arrow" data-escalation-page="${page + 1}" aria-label="Next page" ${page === totalPages ? "disabled" : ""}>&rsaquo;</button>
+      </div>
+      <label class="portal-pagination__jump">Page
+        <input type="number" min="1" max="${totalPages}" value="${page}" data-escalation-page-input aria-label="Type escalation page number">
+        <span>of ${totalPages}</span>
+      </label>
+    </nav>`;
 }
 
 /**
@@ -129,9 +152,12 @@ export async function refreshEscalationQueue(root) {
     return;
   }
 
-  if (!selectedQueueId || !items.some((q) => q.id === selectedQueueId)) {
-    selectedQueueId = items[0].id;
-    selectedSubmissionId = items[0].submission?.id ?? null;
+  const totalPages = Math.ceil(items.length / PAGE_SIZE);
+  currentPage = Math.min(Math.max(1, currentPage), totalPages);
+  const visibleItems = items.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  if (!selectedQueueId || !visibleItems.some((q) => q.id === selectedQueueId)) {
+    selectedQueueId = visibleItems[0].id;
+    selectedSubmissionId = visibleItems[0].submission?.id ?? null;
   }
 
   mount.innerHTML = `
@@ -148,7 +174,8 @@ export async function refreshEscalationQueue(root) {
           <span class="verification-queue__count verification-queue__count--danger">${items.length} open</span>
         </header>
         <div class="verification-queue-list" data-escalation-list>
-          ${items.map((item) => renderQueueRow(item)).join("")}
+          ${visibleItems.map((item) => renderQueueRow(item)).join("")}
+          ${paginationHtml(currentPage, totalPages, items.length)}
         </div>
       </section>
       <aside class="research-panel research-panel--detail verification-detail" data-escalation-detail aria-live="polite">
@@ -157,7 +184,28 @@ export async function refreshEscalationQueue(root) {
     </div>`;
 
   applyIcons(mount);
+  bindPagination(root, mount, totalPages);
   await renderDetailPanel(root);
+}
+
+function bindPagination(root, mount, totalPages) {
+  mount.querySelectorAll("[data-escalation-page]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.disabled) return;
+      currentPage = Math.min(Math.max(1, Number(button.dataset.escalationPage) || 1), totalPages);
+      selectedQueueId = null;
+      selectedSubmissionId = null;
+      void refreshEscalationQueue(root);
+    });
+  });
+  mount.querySelector("[data-escalation-page-input]")?.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    currentPage = Math.min(Math.max(1, Number(event.currentTarget.value) || 1), totalPages);
+    selectedQueueId = null;
+    selectedSubmissionId = null;
+    void refreshEscalationQueue(root);
+  });
 }
 
 /**

@@ -67,23 +67,26 @@ export async function refreshCitizenValidation(root) {
   }
 
   mount.innerHTML = `
-    <div class="portal-workspace portal-workspace--split verification-workspace">
-      <section class="verification-queue-panel">
-        <header class="verification-queue-panel__header">
-          <h2 class="verification-queue-panel__title">Citizen reports</h2>
-          <span class="verification-queue__count">${reports.length} pending</span>
+    <div class="portal-workspace portal-workspace--split citizen-reports-workspace">
+      <section class="citizen-report-queue">
+        <header class="citizen-report-queue__header">
+          <div>
+            <h2 class="citizen-report-queue__title">Citizen reports</h2>
+            <p class="citizen-report-queue__subtitle">Select a report to review its details</p>
+          </div>
+          <span class="citizen-report-queue__count">${reports.length} pending</span>
         </header>
-        <div class="verification-queue-list">
+        <div class="citizen-report-queue__list">
           ${reports
             .map((report) => {
               const selected = report.id === selectedReportId;
               return `
-              <button type="button" class="queue-row queue-row--selectable verification-queue-item${selected ? " queue-row--selected" : ""}"
+              <button type="button" class="citizen-report-card${selected ? " citizen-report-card--selected" : ""}"
                 data-citizen-select="${report.id}" aria-pressed="${selected}">
-                <div class="verification-queue-item__body">
-                  <div class="verification-queue-item__top">
-                    <p class="verification-queue-item__title">${escapeHtml(report.title)}</p>
-                    <span class="status-badge">${escapeHtml(citizenReportStatusLabel(report.status))}</span>
+                <div class="citizen-report-card__body">
+                  <div class="citizen-report-card__top">
+                    <p class="citizen-report-card__title">${escapeHtml(report.title)}</p>
+                    <span class="citizen-report-card__status">${escapeHtml(citizenReportStatusLabel(report.status))}</span>
                   </div>
                   <p class="verification-queue-item__meta">${escapeHtml(report.location ?? "—")} · ${escapeHtml(report.reporter_email ?? "Anonymous")}</p>
                 </div>
@@ -92,7 +95,7 @@ export async function refreshCitizenValidation(root) {
             .join("")}
         </div>
       </section>
-      <aside class="research-panel research-panel--detail verification-detail" data-citizen-detail aria-live="polite">
+      <aside class="research-panel research-panel--detail citizen-report-detail" data-citizen-detail aria-live="polite">
         <p class="text-body-soft">Loading…</p>
       </aside>
     </div>`;
@@ -125,7 +128,7 @@ async function renderDetail(root, reports) {
       <p class="text-body-soft"><strong>Location:</strong> ${escapeHtml(report.location ?? "—")}</p>
       <p class="text-body-soft mt-sm"><strong>Reporter:</strong> ${escapeHtml(report.reporter_email ?? "—")}</p>
       <p class="text-body-soft mt-sm"><strong>Status:</strong> ${escapeHtml(citizenReportStatusLabel(report.status))}</p>
-      <div class="verification-detail__actions mt-lg">
+      <div class="citizen-report-actions mt-lg">
         ${
           report.status === "submitted"
             ? `<button type="button" class="button-soft" data-citizen-action="under_review">Mark under review</button>`
@@ -137,7 +140,7 @@ async function renderDetail(root, reports) {
             : ""
         }
         <button type="button" class="button-primary" data-citizen-action="convert">Convert to government need</button>
-        <button type="button" class="button-text" data-citizen-action="reject">Reject report</button>
+        <button type="button" class="button-ghost citizen-report-actions__reject" data-citizen-action="reject">Reject report</button>
       </div>
       <p class="text-body-soft mt-md" style="font-size:var(--text-caption)">Validated or converted reports enter the national matching pool. Not for emergencies.</p>
     </div>`;

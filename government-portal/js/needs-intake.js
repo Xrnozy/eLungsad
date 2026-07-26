@@ -19,6 +19,12 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
+function needStatusClass(status) {
+  if (status === "fulfilled") return " government-need-card__status--success";
+  if (status === "matched") return " government-need-card__status--matched";
+  return " government-need-card__status--open";
+}
+
 /**
  * @param {HTMLElement} root
  * @param {{ demo: boolean }} guard
@@ -80,16 +86,16 @@ export async function refreshNeedsList(root) {
   mount.innerHTML = `
     <section class="portal-section mt-lg">
       <h2 class="portal-section__title">Your posted needs</h2>
-      <div class="verification-queue-list">
+      <div class="government-needs-grid">
         ${needs
           .slice(0, 8)
           .map(
             (need) => `
-          <article class="queue-row verification-queue-item">
-            <div class="verification-queue-item__body">
-              <div class="verification-queue-item__top">
-                <p class="verification-queue-item__title">${escapeHtml(need.title)}</p>
-                <span class="status-badge">${escapeHtml(governmentNeedStatusLabel(need.status))}</span>
+          <article class="government-need-card">
+            <div class="government-need-card__body">
+              <div class="government-need-card__top">
+                <h3 class="government-need-card__title">${escapeHtml(need.title)}</h3>
+                <span class="government-need-card__status${needStatusClass(need.status)}">${escapeHtml(governmentNeedStatusLabel(need.status))}</span>
               </div>
               <p class="verification-queue-item__meta">${escapeHtml(need.location ?? "—")} · ${escapeHtml(need.urgency ?? "routine")}</p>
             </div>
